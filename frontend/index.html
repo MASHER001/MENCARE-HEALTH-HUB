@@ -1,16 +1,223 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="MenCare Health Hub education platform for men's urological and reproductive health facts and myths."
-    />
-    <title>MenCare Health Hub</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MenCare Health Hub — Learn. Understand. Take Care of Your Health.</title>
+  <meta name="description" content="Privacy-focused male reproductive and urological health education. Learn about conditions, check in privately, and find appropriate care.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- Navbar (injected) -->
+  <div data-component="navbar"></div>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-eyebrow">Private · Educational · Judgment-free</span>
+        <h1>Learn. Understand.<br>Take Care of Your Health.</h1>
+        <p>
+          MenCare Health Hub helps men understand reproductive and urological
+          health risks earlier, reduce the barriers to seeking professional
+          assessment, and find appropriate healthcare services — privately.
+        </p>
+        <div class="hero-actions">
+          <a href="pages/health-topics.html" class="btn btn-lg">Explore Health Topics</a>
+          <a href="pages/healthcare.html" class="btn btn-outline btn-lg">Find Healthcare</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRIVATE CHECK-IN BAND ================= -->
+    <section class="checkin-band">
+      <div class="container checkin-band-inner">
+        <div>
+          <h2>Start a Private Check-In</h2>
+          <p>
+            Answer a few optional questions about symptoms, history and
+            lifestyle. Your answers are not saved and no diagnosis is made —
+            you'll simply get clearer next steps.
+          </p>
+        </div>
+        <a href="pages/reproductive-health-check.html" class="btn btn-accent btn-lg">
+          Start a Private Check-In
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= HEALTH CATEGORIES ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Explore Health Areas</h2>
+          <p>Browse the five categories MenCare covers. They overlap — some infections, hormonal conditions and urological problems can all affect reproductive health.</p>
+        </div>
+
+        <div class="health-categories-grid">
+          <a class="card category-card" href="pages/health-topics.html?category=prostate">
+            <h3>Prostate Health</h3>
+            <p>BPH and prostatitis — what they are, symptoms and when to seek care.</p>
+          </a>
+          <a class="card category-card" href="pages/health-topics.html?category=urinary">
+            <h3>Urinary Health</h3>
+            <p>UTIs and urethritis — causes, symptoms and treatment overviews.</p>
+          </a>
+          <a class="card category-card" href="pages/health-topics.html?category=sti">
+            <h3>STIs & Sexual Health</h3>
+            <p>Chlamydia, gonorrhea, genital herpes and respectful, factual guidance.</p>
+          </a>
+          <a class="card category-card" href="pages/health-topics.html?category=fertility">
+            <h3>Fertility & Reproductive Health</h3>
+            <p>Male-factor infertility, varicocele and sperm health — no scores, no predictions.</p>
+          </a>
+          <a class="card category-card" href="pages/health-topics.html?category=hormonal">
+            <h3>Hormonal & Metabolic Health</h3>
+            <p>Hypogonadism and how metabolic and lifestyle factors may affect reproductive health.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED CONDITIONS ================= -->
+    <section class="section" style="background: var(--mc-surface);">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Featured Reproductive-Health Topics</h2>
+          <p>Start with these commonly searched topics.</p>
+        </div>
+
+        <div class="featured-grid">
+          <article class="card">
+            <h3>Varicocele</h3>
+            <p>Enlarged veins in the scrotum that may affect fertility in some men. Learn the signs and when assessment is appropriate.</p>
+            <a href="pages/condition-details.html?condition=varicocele" class="btn btn-ghost btn-sm">Learn More</a>
+          </article>
+          <article class="card">
+            <h3>Male-Factor Infertility</h3>
+            <p>Difficulty conceiving associated with male reproductive factors. It is not a single disease, and it cannot be self-diagnosed.</p>
+            <a href="pages/condition-details.html?condition=male-infertility" class="btn btn-ghost btn-sm">Learn More</a>
+          </article>
+          <article class="card">
+            <h3>Sperm Health</h3>
+            <p>Educational content about sperm production, quality and factors that may affect reproductive function.</p>
+            <a href="pages/condition-details.html?condition=sperm-health" class="btn btn-ghost btn-sm">Learn More</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EARLY AWARENESS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why Early Awareness Matters</h2>
+          <p>
+            Many reproductive and urological concerns are easier to manage when
+            discussed early. Understanding symptoms and risk factors does not
+            mean you have a condition — it means you're better prepared to have
+            a real conversation with a qualified professional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HEALTH FACTS PREVIEW ================= -->
+    <section class="section" style="background: var(--mc-surface);">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Health Facts</h2>
+          <p>Evidence-based facts about male reproductive and urological health.</p>
+        </div>
+        <div class="preview-grid">
+          <article class="card">
+            <h3>Prostate size changes with age</h3>
+            <p>Benign prostatic hyperplasia (BPH) is common in older men and is not the same as prostate cancer.</p>
+            <a href="pages/health-facts.html" class="btn btn-ghost btn-sm">More Facts</a>
+          </article>
+          <article class="card">
+            <h3>Many STIs can be asymptomatic</h3>
+            <p>Chlamydia and gonorrhea often have no symptoms, which is why testing matters after potential exposure.</p>
+            <a href="pages/health-facts.html" class="btn btn-ghost btn-sm">More Facts</a>
+          </article>
+          <article class="card">
+            <h3>Fertility is not a single test</h3>
+            <p>Male fertility involves sperm production, hormones, anatomy and lifestyle factors — no single score can determine it.</p>
+            <a href="pages/health-facts.html" class="btn btn-ghost btn-sm">More Facts</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MYTH VS FACT PREVIEW ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Myth vs Fact</h2>
+          <p>Common misconceptions, corrected respectfully.</p>
+        </div>
+        <div class="preview-grid">
+          <article class="card">
+            <p><strong>Myth:</strong> "Fertility problems are always a woman's issue."</p>
+            <p><strong>Fact:</strong> Male factors contribute to a significant share of difficulty conceiving. Assessment involves both partners.</p>
+            <a href="pages/myth-fact.html" class="btn btn-ghost btn-sm">More Myths</a>
+          </article>
+          <article class="card">
+            <p><strong>Myth:</strong> "If I have no symptoms, I don't need testing."</p>
+            <p><strong>Fact:</strong> Many STIs are asymptomatic. Testing is the only way to know after potential exposure.</p>
+            <a href="pages/myth-fact.html" class="btn btn-ghost btn-sm">More Myths</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HEALTHCARE CTA ================= -->
+    <section class="section" style="background: var(--mc-surface);">
+      <div class="container text-center">
+        <h2>Find Appropriate Care</h2>
+        <p style="max-width:620px;margin:0 auto 24px;color:var(--mc-text-muted);">
+          Browse urology, andrology, fertility-assessment, STI and general
+          medical services near you. Contact facilities directly to confirm
+          availability.
+        </p>
+        <a href="pages/healthcare.html" class="btn btn-lg">Find Healthcare</a>
+      </div>
+    </section>
+
+    <!-- ================= DISCLAIMER ================= -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="card" style="border-left:4px solid var(--mc-accent);">
+          <p style="margin:0;color:var(--mc-text-muted);">
+            <strong>Educational disclaimer:</strong> MenCare Health Hub provides
+            health awareness and educational guidance only. It does not
+            diagnose diseases, determine fertility status, or replace qualified
+            healthcare professionals. Always consult a licensed clinician about
+            your health.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (injected) -->
+  <div data-component="footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/components.js"></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/footer.js" defer></script>
+</body>
 </html>
