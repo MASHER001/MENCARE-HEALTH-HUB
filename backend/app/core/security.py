@@ -9,7 +9,7 @@ from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 import httpx
 import jwt
-from gotrue.errors import AuthApiError
+from supabase_auth.errors import AuthApiError
 
 from app.core.config import settings
 from app.database.supabase_client import get_admin_client

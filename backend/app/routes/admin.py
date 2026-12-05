@@ -3,7 +3,7 @@ import re
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from gotrue.errors import AuthApiError
+from supabase_auth.errors import AuthApiError
 
 from app.core.dependencies import require_admin_user
 from app.core.security import assert_permission, user_role

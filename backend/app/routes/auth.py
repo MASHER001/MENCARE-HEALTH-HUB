@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from gotrue.errors import AuthApiError
+from supabase_auth.errors import AuthApiError
 import httpx
 from supabase import create_client
 

@@ -23,6 +23,20 @@ def test_admin_role_is_not_read_from_user_editable_metadata():
     )
 
 
+def test_supabase_clients_accept_publishable_and_secret_key_formats(monkeypatch):
+    from app.core.config import settings
+    from app.database.supabase_client import get_admin_client, get_public_client
+
+    monkeypatch.setattr(settings, "SUPABASE_URL", "https://example.supabase.co")
+    monkeypatch.setattr(settings, "SUPABASE_ANON_KEY", "sb_publishable_" + "A" * 32)
+    monkeypatch.setattr(
+        settings, "SUPABASE_SERVICE_ROLE_KEY", "sb_secret_" + "B" * 32
+    )
+
+    get_public_client()
+    get_admin_client()
+
+
 def test_reviewer_cannot_write_articles_but_can_review():
     reviewer = {
         "admin_account": {
@@ -256,7 +270,7 @@ def test_production_settings_reject_missing_supabase_configuration():
     from app.core.config import Settings
 
     with pytest.raises(ValidationError, match="Production requires SUPABASE_URL"):
-        Settings(ENVIRONMENT="production")
+        Settings(ENVIRONMENT="production", _env_file=None)
 
 
 def test_production_settings_require_https_origins_and_supabase_url():
@@ -271,11 +285,13 @@ def test_production_settings_require_https_origins_and_supabase_url():
         "SUPABASE_SERVICE_ROLE_KEY": "server-key",
     }
 
-    settings = Settings(**base, CORS_ORIGINS=["https://mencare.example"])
+    settings = Settings(
+        **base, CORS_ORIGINS=["https://mencare.example"], _env_file=None
+    )
     assert settings.cors_origin_list == ["https://mencare.example"]
 
     with pytest.raises(ValidationError, match="exact HTTPS origins"):
-        Settings(**base, CORS_ORIGINS=["http://localhost:5500"])
+        Settings(**base, CORS_ORIGINS=["http://localhost:5500"], _env_file=None)
 
 
 def test_unexpected_request_failure_logs_traceback_but_keeps_generic_response(
