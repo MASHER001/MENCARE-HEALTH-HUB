@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timezone
 from uuid import uuid4
 
@@ -275,3 +276,23 @@ def test_production_settings_require_https_origins_and_supabase_url():
 
     with pytest.raises(ValidationError, match="exact HTTPS origins"):
         Settings(**base, CORS_ORIGINS=["http://localhost:5500"])
+
+
+def test_unexpected_request_failure_logs_traceback_but_keeps_generic_response(
+    monkeypatch, caplog
+):
+    from app.routes import facilities
+
+    def fail_public_client():
+        raise RuntimeError("Supabase public configuration is missing.")
+
+    monkeypatch.setattr(facilities, "get_public_client", fail_public_client)
+    with caplog.at_level(logging.ERROR, logger="app.main"):
+        response = TestClient(app, raise_server_exceptions=False).get(
+            "/api/v1/facilities"
+        )
+
+    assert response.status_code == 500
+    assert response.json() == {"detail": "An unexpected server error occurred."}
+    assert "fail_public_client" in caplog.text
+    assert "Supabase public configuration is missing." not in caplog.text

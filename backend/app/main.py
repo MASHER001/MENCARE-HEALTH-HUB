@@ -1,4 +1,6 @@
 import logging
+import traceback
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -109,11 +111,16 @@ async def database_error_handler(request, exc: APIError):
 
 @app.exception_handler(Exception)
 async def unexpected_error_handler(request, exc: Exception):
+    traceback_locations = " -> ".join(
+        f"{Path(frame.filename).name}:{frame.lineno} in {frame.name}"
+        for frame in traceback.extract_tb(exc.__traceback__)
+    )
     logger.error(
-        "Unhandled request failure on %s %s (%s)",
+        "Unhandled request failure on %s %s (%s); traceback: %s",
         request.method,
         request.url.path,
         type(exc).__name__,
+        traceback_locations,
     )
     return JSONResponse(
         status_code=500,
