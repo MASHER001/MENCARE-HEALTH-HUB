@@ -14,17 +14,17 @@ def _with_prefix(client: Client) -> Client:
 
     Storage buckets (client.storage.from_) are not affected.
     """
-    original_table = client.table
+    original_from = client.from_  # does not call client.table, so no recursion
     original_rpc = client.rpc
 
-    def table(name: str):
-        return original_table(_prefixed(name))
+    def from_(name: str):
+        return original_from(_prefixed(name))
 
     def rpc(fn: str, *args, **kwargs):
         return original_rpc(_prefixed(fn), *args, **kwargs)
 
-    client.table = table
-    client.from_ = table
+    client.from_ = from_
+    client.table = from_
     client.rpc = rpc
     return client
 
