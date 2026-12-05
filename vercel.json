@@ -1,13 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "app": {
-      "root": ".",
-      "framework": "fastapi",
-      "entrypoint": "api:app"
+    "frontend": {
+      "root": "frontend/"
     },
     "backend": {
-      "root": "backend",
+      "root": "backend/",
       "framework": "fastapi",
       "entrypoint": "app.main:app"
     }
@@ -22,7 +20,7 @@
     {
       "source": "/(.*)",
       "destination": {
-        "service": "app"
+        "service": "frontend"
       }
     }
   ]

@@ -89,10 +89,11 @@ py -m pytest -q
 `Dockerfile` runs the API on port `8000`. Set `ENVIRONMENT=production`, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` through the hosting platform's secret manager, and set `CORS_ORIGINS` to the exact HTTPS frontend origin(s). Production startup rejects missing Supabase settings, wildcard/local CORS origins, and non-HTTPS Supabase URLs. Set `FORWARDED_ALLOW_IPS` to only the trusted proxy IPs/CIDRs (never `*`); the proxy must overwrite client-supplied forwarding headers. Terminate TLS at the hosting proxy and monitor `/ready` and application logs. Apply database schema changes before deploying code that uses the new tables. Supabase service credentials and the initial administrator bootstrap SQL must be handled only by trusted operators.
 
 For a single-project Vercel deployment, import the repository root.
-`vercel.json` declares a frontend service (`api.py`) and a backend service
-(`backend/app/main.py`); `/api/*` requests are routed to the backend without
-changing their paths. The root `requirements.txt` is for the frontend service,
-while `backend/requirements.txt` is installed for the backend service.
+`vercel.json` declares the static `frontend/` directory as the frontend
+service and `backend/app/main.py` as the FastAPI backend service; `/api/*`
+requests are routed to the backend without changing their paths.
+`backend/requirements.txt` supplies the backend service dependencies, and
+`backend/.python-version` pins its Python runtime.
 
 Set `ENVIRONMENT=production`, the three `SUPABASE_*` values, and
 `CORS_ORIGINS` to the exact HTTPS Vercel production origin in Vercel's
