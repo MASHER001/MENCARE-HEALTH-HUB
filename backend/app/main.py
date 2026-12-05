@@ -105,7 +105,15 @@ async def database_error_handler(request, exc: APIError):
         error_status, message = 422, "The submitted data does not meet database constraints."
     else:
         error_status, message = 503, "The database service is temporarily unavailable."
-    logger.warning("Database API failure for %s (%s)", request.url.path, code or "unknown")
+    # The client only sees the generic message above; the server log gets the detail.
+    logger.warning(
+        "Database API failure for %s (code=%s | message=%s | details=%s | hint=%s)",
+        request.url.path,
+        code or "unknown",
+        getattr(exc, "message", None),
+        getattr(exc, "details", None),
+        getattr(exc, "hint", None),
+    )
     return JSONResponse(status_code=error_status, content={"detail": message})
 
 
@@ -116,10 +124,11 @@ async def unexpected_error_handler(request, exc: Exception):
         for frame in traceback.extract_tb(exc.__traceback__)
     )
     logger.error(
-        "Unhandled request failure on %s %s (%s); traceback: %s",
+        "Unhandled request failure on %s %s (%s: %s); traceback: %s",
         request.method,
         request.url.path,
         type(exc).__name__,
+        exc,
         traceback_locations,
     )
     return JSONResponse(
@@ -148,7 +157,7 @@ def readiness():
     try:
         get_admin_client().table("admin_roles").select("id").limit(1).execute()
     except Exception as exc:
-        logger.error("Readiness database check failed: %s", type(exc).__name__)
+        logger.error("Readiness database check failed: %s: %s", type(exc).__name__, exc)
         return JSONResponse(
             status_code=503,
             content={"status": "not_ready", "dependency": "database"},
