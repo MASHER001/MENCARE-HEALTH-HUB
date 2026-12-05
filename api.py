@@ -1,18 +1,22 @@
-import sys
-from importlib import import_module
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(PROJECT_ROOT / "backend"))
+FRONTEND_ROOT = PROJECT_ROOT / "frontend"
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
-app: FastAPI = import_module("app.main").app
-app.state.frontend_index = PROJECT_ROOT / "frontend" / "index.html"
+
+@app.get("/", include_in_schema=False)
+def frontend_root():
+    return FileResponse(FRONTEND_ROOT / "index.html", media_type="text/html")
+
+
 app.mount(
     "/",
-    StaticFiles(directory=PROJECT_ROOT / "frontend", html=True),
+    StaticFiles(directory=FRONTEND_ROOT, html=True),
     name="frontend",
 )

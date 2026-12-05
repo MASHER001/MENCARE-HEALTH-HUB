@@ -1,5 +1,2 @@
-[tool.vercel]
-entrypoint = "api:app"
-
 [tool.vercel.fastapi.static]
 cdn = true

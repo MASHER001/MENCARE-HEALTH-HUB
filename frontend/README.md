@@ -440,12 +440,12 @@ Administrators can log in to manage system content.
 
 ## Deployment
 
-For a single-project Vercel deployment, import the repository root. The
-repository's Vercel configuration serves both the static frontend and FastAPI
-from the same origin; set production Supabase secrets and the exact HTTPS
-`CORS_ORIGINS` in Vercel's Environment Variables settings. The frontend calls
-`/api/v1` on that origin by default. See `backend/README.md` for required
-production settings and the Vercel rate-limiting caveat.
+For a single-project Vercel deployment, import the repository root.
+`vercel.json` routes the static frontend and FastAPI backend as separate
+services on the same origin; frontend API calls use `/api/v1`. Set production
+Supabase secrets and the exact HTTPS `CORS_ORIGINS` in Vercel's Environment
+Variables settings. See `backend/README.md` for required production settings
+and the Vercel rate-limiting caveat.
 
 For separate deployments, use services such as:
 

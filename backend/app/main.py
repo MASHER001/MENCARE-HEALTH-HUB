@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from postgrest.exceptions import APIError
 
 from app.core.config import settings
@@ -123,9 +123,6 @@ async def unexpected_error_handler(request, exc: Exception):
 
 @app.get("/", tags=["Health"], summary="Service info")
 def root():
-    frontend_index = getattr(app.state, "frontend_index", None)
-    if frontend_index is not None:
-        return FileResponse(frontend_index, media_type="text/html")
     return {"service": settings.PROJECT_NAME, "version": "1.0.0", "docs": "/docs"}
 
 
