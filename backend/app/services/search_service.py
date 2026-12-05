@@ -48,7 +48,7 @@ def global_search(query: str, limit: int = 10) -> dict[str, list[dict[str, Any]]
     )
     matching_services = (
         db.table("facility_services")
-        .select("name,facilities(id,name,location,is_verified)")
+        .select("name,facilities:mc_facilities(id,name,location,is_verified)")
         .eq("is_verified", True)
         .ilike("name", pattern)
         .limit(limit)

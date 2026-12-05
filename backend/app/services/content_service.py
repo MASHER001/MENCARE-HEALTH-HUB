@@ -8,7 +8,7 @@ from fastapi import HTTPException
 from app.database.queries import record_admin_audit
 from app.database.supabase_client import get_admin_client, get_public_client
 
-ARTICLE_SELECT = "*,categories(name)"
+ARTICLE_SELECT = "*,categories:mc_categories(name)"
 
 
 def _rows(response: Any) -> list[dict[str, Any]]:

@@ -306,7 +306,7 @@ def get_public_source(source_id: str) -> dict[str, Any] | None:
             return None
         rows = _rows(
             client.table("articles")
-            .select("id,title,sources,published_at,reviewed_at,categories(name)")
+            .select("id,title,sources,published_at,reviewed_at,categories:mc_categories(name)")
             .eq("id", record_id)
             .eq("status", "published")
             .eq("review_status", "approved")

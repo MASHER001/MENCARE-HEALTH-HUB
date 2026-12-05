@@ -59,7 +59,7 @@ def list_facilities(
         )
         query = (
             client.table("facilities")
-            .select(f"{facility_fields},facility_services(name,description,is_verified)")
+            .select(f"{facility_fields},facility_services:mc_facility_services(name,description,is_verified)")
             .order("name")
         )
         if admin is None:
@@ -141,7 +141,7 @@ def get_facility(
         )
     )
     query = client.table("facilities").select(
-        f"{facility_fields},facility_services(name,description,is_verified)"
+        f"{facility_fields},facility_services:mc_facility_services(name,description,is_verified)"
     ).eq("id", str(facility_id))
     if admin is None:
         query = query.eq("is_published", True).eq("is_archived", False)
