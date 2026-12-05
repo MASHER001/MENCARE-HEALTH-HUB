@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MenCare Health Hub — Learn. Understand. Take Care of Your Health.</title>
   <meta name="description" content="Privacy-focused male reproductive and urological health education. Learn about conditions, check in privately, and find appropriate care.">
+  <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/content-pages.css">
 </head>
 <body>
 
@@ -35,7 +37,7 @@
         </p>
         <div class="hero-actions">
           <a href="pages/health-topics.html" class="btn btn-lg">Explore Health Topics</a>
-          <a href="pages/healthcare.html" class="btn btn-outline btn-lg">Find Healthcare</a>
+          <a href="pages/healthcare-services.html" class="btn btn-outline btn-lg">Find Healthcare</a>
         </div>
       </div>
     </section>
@@ -46,9 +48,9 @@
         <div>
           <h2>Start a Private Check-In</h2>
           <p>
-            Answer a few optional questions about symptoms, history and
-            lifestyle. Your answers are not saved and no diagnosis is made —
-            you'll simply get clearer next steps.
+            Share optional symptom and duration details to receive general
+            next-step information. Your responses are not saved, and no
+            diagnosis or risk score is produced.
           </p>
         </div>
         <a href="pages/reproductive-health-check.html" class="btn btn-accent btn-lg">
@@ -96,6 +98,7 @@
         <div class="section-heading">
           <h2>Featured Reproductive-Health Topics</h2>
           <p>Start with these commonly searched topics.</p>
+          <p>Development preview: check each topic's sources and review status before relying on its information.</p>
         </div>
 
         <div class="featured-grid">
@@ -115,6 +118,19 @@
             <a href="pages/condition-details.html?condition=sperm-health" class="btn btn-ghost btn-sm">Learn More</a>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED FACILITIES ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Explore healthcare facilities</h2>
+          <p>Directory information is a starting point only. Contact providers directly to confirm services and availability.</p>
+        </div>
+        <p id="featuredFacilityStatus" class="content-status" role="status" aria-live="polite">Loading facilities…</p>
+        <div id="featuredFacilities" class="featured-grid"></div>
+        <p><a href="pages/healthcare-services.html" class="btn btn-ghost btn-sm">Browse all facilities</a></p>
       </div>
     </section>
 
@@ -171,12 +187,12 @@
           <article class="card">
             <p><strong>Myth:</strong> "Fertility problems are always a woman's issue."</p>
             <p><strong>Fact:</strong> Male factors contribute to a significant share of difficulty conceiving. Assessment involves both partners.</p>
-            <a href="pages/myth-fact.html" class="btn btn-ghost btn-sm">More Myths</a>
+            <a href="pages/myth-facts.html" class="btn btn-ghost btn-sm">More Myths</a>
           </article>
           <article class="card">
             <p><strong>Myth:</strong> "If I have no symptoms, I don't need testing."</p>
             <p><strong>Fact:</strong> Many STIs are asymptomatic. Testing is the only way to know after potential exposure.</p>
-            <a href="pages/myth-fact.html" class="btn btn-ghost btn-sm">More Myths</a>
+            <a href="pages/myth-facts.html" class="btn btn-ghost btn-sm">More Myths</a>
           </article>
         </div>
       </div>
@@ -191,7 +207,45 @@
           medical services near you. Contact facilities directly to confirm
           availability.
         </p>
-        <a href="pages/healthcare.html" class="btn btn-lg">Find Healthcare</a>
+        <a href="pages/healthcare-services.html" class="btn btn-lg">Find Healthcare</a>
+      </div>
+    </section>
+
+    <!-- ================= HOW MENCARE WORKS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>A clear path to a more informed next step</h2>
+          <p>MenCare helps you learn and navigate care without diagnosing you or storing private check-in responses.</p>
+        </div>
+        <div class="featured-grid">
+          <article class="card">
+            <h3>Learn</h3>
+            <p>Explore plain-language educational information across men's health topics.</p>
+            <a href="pages/articles.html" class="btn btn-ghost btn-sm">Browse education</a>
+          </article>
+          <article class="card">
+            <h3>Understand</h3>
+            <p>Use the optional check-in to view general guidance, not a diagnosis or risk score.</p>
+            <a href="pages/reproductive-health-check.html" class="btn btn-ghost btn-sm">Private check-in</a>
+          </article>
+          <article class="card">
+            <h3>Find care</h3>
+            <p>Explore directory information and contact a provider directly to confirm details.</p>
+            <a href="pages/healthcare-services.html" class="btn btn-ghost btn-sm">Browse facilities</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AWARENESS ================= -->
+    <section class="section" style="background: var(--mc-surface);">
+      <div class="container checkin-band-inner">
+        <div>
+          <h2>Health awareness, without the stigma</h2>
+          <p>Explore respectful educational initiatives and resources for starting informed conversations.</p>
+        </div>
+        <a href="pages/awareness.html" class="btn btn-outline btn-lg">Explore awareness</a>
       </div>
     </section>
 
@@ -219,5 +273,7 @@
   <script src="js/components.js"></script>
   <script src="js/main.js" defer></script>
   <script src="js/footer.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/home-preview.js" defer></script>
 </body>
 </html>

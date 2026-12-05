@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Manage educational symptom information in the MenCare Health Hub.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Manage Symptoms | MenCare Admin</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/content-pages.css">
+</head>
+<body data-admin-protected="true" hidden>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <div class="content-inline-links"><a href="dashboard.html">← Admin dashboard</a></div>
+        <section class="content-hero">
+            <span class="eyebrow">ADMINISTRATION</span>
+            <h1>Manage symptoms</h1>
+            <p>Create and maintain public educational descriptions. Do not add identifiable patient information.</p>
+        </section>
+        <section class="content-section content-card">
+            <h2 id="symptomFormHeading">Add symptom</h2>
+            <p id="symptomAdminStatus" role="status" aria-live="polite"></p>
+            <form id="adminSymptomForm" class="content-form">
+                <input id="adminSymptomId" type="hidden">
+                <label for="adminSymptomName">Name
+                    <input id="adminSymptomName" name="name" required minlength="2" maxlength="160">
+                </label>
+                <label for="adminSymptomDescription">Description
+                    <textarea id="adminSymptomDescription" name="description" required minlength="2" rows="4"></textarea>
+                </label>
+                <div class="content-inline-links">
+                    <button class="content-button" type="submit">Save symptom</button>
+                    <button class="content-button secondary" id="cancelSymptomEdit" type="button" hidden>Cancel edit</button>
+                </div>
+            </form>
+        </section>
+        <section class="content-section">
+            <h2>Published symptoms</h2>
+            <div class="admin-table-wrap">
+                <table class="admin-content-table">
+                    <thead><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
+                    <tbody id="adminSymptomRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../../js/components.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/admin/auth.js" defer></script>
+    <script src="../../js/admin/symptoms.js" defer></script>
+</body>
+</html>

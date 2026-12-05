@@ -30,14 +30,14 @@
          MENCARE ADMIN CSS
     ====================================================== -->
 
-    <link rel="stylesheet" href="/frontend/css/animations.css">
-    <link rel="stylesheet" href="/frontend/css/admin.css">
-    <link rel="stylesheet" href="/frontend/css/responsive.css">
+    <link rel="stylesheet" href="../../css/animations.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
 
 </head>
 
 
-<body class="admin-body">
+<body class="admin-body" data-admin-protected="true" hidden>
 
     <div class="admin-app">
 
@@ -53,7 +53,7 @@
             <div class="admin-brand">
 
                 <img
-                    src="../assets/icons/logo.png"
+                    src="../../assets/icons/image.png"
                     alt="MenCare Health Hub Logo"
                 >
 
@@ -211,7 +211,7 @@
                     <!-- Myth vs Fact -->
                     <li>
 
-                        <a href="myth-fact.html">
+                        <a href="myth-facts.html">
 
                             <span class="admin-nav-icon">
                                 ?
@@ -241,7 +241,7 @@
                     <li>
 
                         <a
-                            href="../index.html"
+                            href="../../index.html"
                             target="_blank"
                             rel="noopener"
                         >
@@ -1084,7 +1084,7 @@
 
                     <div class="admin-footer-links">
 
-                        <a href="../index.html">
+                        <a href="../../index.html">
                             View Website
                         </a>
 
@@ -1435,9 +1435,11 @@
          JAVASCRIPT
     ========================================================== -->
 
-    <script src="/frontend/js/main.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/admin/auth.js"></script>
+    <script src="../../js/main.js"></script>
 
-    <script src="/frontend/js/admin/categories.js"></script>
+    <script src="../../js/admin/categories.js"></script>
 
 </body>
 

@@ -4,7 +4,7 @@
    Shared functionality for public + admin pages
 ========================================================= */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initializeSharedUi() {
 
     console.log("MenCare main.js loaded");
 
@@ -21,7 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById("mobileNav");
 
 
-    if (menuToggle && mobileNav) {
+    if (menuToggle && mobileNav && !menuToggle.dataset.mencareBound) {
+        menuToggle.dataset.mencareBound = "true";
 
         menuToggle.addEventListener("click", () => {
 
@@ -97,7 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
         publicHeader || siteHeader;
 
 
-    if (header) {
+    if (header && !header.dataset.mencareBound) {
+        header.dataset.mencareBound = "true";
 
         const updateHeader = () => {
 
@@ -205,6 +207,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     closeButtons.forEach(button => {
+        if (button.dataset.mencareBound) return;
+        button.dataset.mencareBound = "true";
 
         button.addEventListener("click", () => {
 
@@ -234,44 +238,29 @@ document.addEventListener("DOMContentLoaded", () => {
        Close mobile navigation
     ===================================================== */
 
-    document.addEventListener(
-        "keydown",
-        event => {
-
-            if (event.key !== "Escape") {
-                return;
-            }
-
-
-            if (
-                mobileNav &&
-                mobileNav.classList.contains("open")
-            ) {
-
-                mobileNav.classList.remove("open");
-
-
-                if (menuToggle) {
-
-                    menuToggle.classList.remove(
-                        "active"
-                    );
-
-                    menuToggle.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-
-                    menuToggle.setAttribute(
-                        "aria-label",
-                        "Open navigation menu"
-                    );
-
+    if (!document.documentElement.dataset.mencareEscapeBound) {
+        document.documentElement.dataset.mencareEscapeBound = "true";
+        document.addEventListener(
+            "keydown",
+            event => {
+                if (event.key !== "Escape") {
+                    return;
                 }
 
+                if (mobileNav && mobileNav.classList.contains("open")) {
+                    mobileNav.classList.remove("open");
+                    if (menuToggle) {
+                        menuToggle.classList.remove("active");
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.setAttribute("aria-label", "Open navigation menu");
+                    }
+                }
             }
+        );
+    }
 
-        }
-    );
+}
 
-});
+document.addEventListener("DOMContentLoaded", initializeSharedUi);
+document.addEventListener("menCareComponentsReady", initializeSharedUi);
+if (document.readyState !== "loading") initializeSharedUi();

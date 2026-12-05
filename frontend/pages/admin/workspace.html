@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Admin Workspace | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/content-pages.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body data-admin-protected="true" hidden>
+    <main class="content-page admin-workspace">
+        <header class="content-hero">
+            <a class="admin-back-link" href="dashboard.html">← Admin dashboard</a>
+            <span class="eyebrow">AUTHENTICATED ADMINISTRATION</span>
+            <h1 id="workspaceTitle">Content workspace</h1>
+            <p id="workspaceDescription">Manage platform content. Changes are sent to the configured API.</p>
+            <button id="adminLogout" class="content-button secondary" type="button">Sign out</button>
+        </header>
+        <nav class="admin-workspace-nav" aria-label="Admin workspace">
+            <a href="?view=articles">Articles</a>
+            <a href="?view=campaigns">Campaigns</a>
+            <a href="?view=enquiries">Enquiries</a>
+            <a href="?view=administrators">Administrators &amp; roles</a>
+            <a href="?view=profile">Profile &amp; settings</a>
+            <a href="?view=services">Facilities &amp; services</a>
+            <a href="categories.html">Categories</a>
+            <a href="knowledge.html">Assistant knowledge</a>
+        </nav>
+        <section class="content-section content-card">
+            <div class="admin-workspace-toolbar">
+                <label for="workspaceSearch">Search records
+                    <input id="workspaceSearch" type="search" autocomplete="off">
+                </label>
+                <label id="workspaceStatusFilterLabel" for="workspaceStatusFilter">Status
+                    <select id="workspaceStatusFilter">
+                        <option value="">All statuses</option>
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </label>
+                <button id="workspaceAdd" class="content-button" type="button">Add record</button>
+            </div>
+            <p id="workspaceStatus" role="status" aria-live="polite">Loading…</p>
+            <div id="workspaceProfile" class="content-grid" hidden></div>
+            <div class="admin-table-wrap" id="workspaceTableWrap">
+                <table class="admin-content-table">
+                    <thead id="workspaceTableHead"></thead>
+                    <tbody id="workspaceTableBody"></tbody>
+                </table>
+            </div>
+            <div class="admin-workspace-pagination">
+                <button class="content-button secondary" id="workspacePrevious" type="button">Previous</button>
+                <span id="workspacePage" aria-live="polite"></span>
+                <button class="content-button secondary" id="workspaceNext" type="button">Next</button>
+            </div>
+        </section>
+        <dialog id="workspaceDialog" aria-labelledby="workspaceDialogTitle">
+            <form id="workspaceForm" method="dialog" class="content-form">
+                <h2 id="workspaceDialogTitle">Add record</h2>
+                <div id="workspaceFields"></div>
+                <div class="content-inline-links">
+                    <button class="content-button" id="workspaceSave" type="submit">Save</button>
+                    <button class="content-button secondary" id="workspaceCancel" type="button">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/admin/auth.js" defer></script>
+    <script src="../../js/admin/workspace.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Privacy information for MenCare Health Hub visitors.">
+    <title>Privacy | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">PRIVACY</span>
+            <h1>Your health information deserves care.</h1>
+            <p>This page describes the current educational site's data handling. It is not a legal privacy notice for a deployed service.</p>
+        </section>
+        <section class="content-section content-stack">
+            <article class="content-card">
+                <h2>Private check-in</h2>
+                <p>The optional check-in sends selected symptom names to the guidance endpoint to return general, non-diagnostic advice. The endpoint does not save the request in the application's database. Responses and results are not stored in browser storage; results appear only in the current page and are lost when you leave it.</p>
+            </article>
+            <article class="content-card">
+                <h2>AI health assistant</h2>
+                <p>The assistant displays the configured AI provider and its privacy information before you can send a message. It sends your question and any conversation context you provide to that external provider only after you give explicit consent. The provider may process submitted data under its own policies. MenCare does not save chat transcripts; the conversation is kept in the current page's memory and can be cleared or is lost when you leave. Avoid entering names, contact details, date of birth, precise locations, or other identifying information. Commonly formatted names, email addresses, phone-like strings, addresses, and dates of birth are redacted before provider processing, but this is not a guarantee that every identifier will be detected.</p>
+                <p>Optional feedback is stored only when you separately consent, and then only the rating and selected reason are retained. The operator must schedule feedback deletion and verify provider privacy terms before production use.</p>
+            </article>
+            <article class="content-card">
+                <h2>Contacting providers</h2>
+                <p>If you contact a healthcare facility, its own privacy practices apply. MenCare does not submit a referral or share your check-in selections with a facility.</p>
+            </article>
+            <article class="content-card">
+                <h2>Accounts, cookies, and analytics</h2>
+                <p>Public education and directory browsing do not require an account. This frontend does not intentionally set analytics or advertising cookies. A deployed host or backend may process technical request data; the service operator must document that processing before launch.</p>
+            </article>
+            <article class="content-card">
+                <h2>Contact form</h2>
+                <p>Do not include symptoms, diagnoses, or other sensitive health information in general enquiries. If the contact form is enabled in a deployment, its operator should explain what information is collected, who can access it, and how long it is retained.</p>
+            </article>
+            <article class="content-card">
+                <h2>Deployment notice</h2>
+                <p>A production deployment should publish a reviewed privacy notice that identifies its operator, hosting, analytics, retention, and contact details before collecting personal information.</p>
+            </article>
+        </section>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+</body>
+</html>

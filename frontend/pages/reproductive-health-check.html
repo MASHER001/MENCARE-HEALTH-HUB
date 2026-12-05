@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A private, non-diagnostic men's health symptom check-in.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Private Health Check-In | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">PRIVATE CHECK-IN</span>
+            <h1>Take a moment to note what you are experiencing.</h1>
+            <p>This check-in does not diagnose, estimate medical risk, or replace professional care. Your selections are sent only to generate general guidance, are not saved by the API, and are not stored in this browser.</p>
+        </section>
+        <section class="content-section">
+            <form id="assessmentForm" class="content-form">
+                <fieldset>
+                    <legend><h2>Choose any symptoms you are experiencing</h2></legend>
+                    <div class="content-checkboxes">
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="painful urination"> Pain or burning while urinating</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="frequent urination"> Frequent urination</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="difficulty urinating"> Difficulty urinating</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="weak urine stream"> Weak urine stream</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="genital discomfort"> Genital discomfort</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="unusual discharge"> Unusual discharge</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="blood in urine"> Blood in urine</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="unable to urinate"> Unable to pass urine</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="fever or chills"> Fever or chills</label>
+                        <label class="content-checkbox"><input type="checkbox" name="symptom" value="severe pain"> Severe pain</label>
+                    </div>
+                </fieldset>
+                <label for="durationDays">How many days have you experienced symptoms? (optional)
+                    <input id="durationDays" type="number" min="0" max="3650" inputmode="numeric">
+                </label>
+                <p id="assessmentError" class="content-error" role="alert" hidden></p>
+                <button class="content-button" type="submit">View general guidance</button>
+            </form>
+        </section>
+        <section id="assessmentResult" class="content-section" aria-live="polite" hidden></section>
+        <aside class="content-note">
+            <strong>Seek urgent care for emergencies.</strong>
+            <p>If you cannot urinate, have severe pain, blood in urine with fever, or feel seriously unwell, contact emergency services or a healthcare professional promptly. Do not wait for this check-in.</p>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/assessment.js" defer></script>
+</body>
+</html>

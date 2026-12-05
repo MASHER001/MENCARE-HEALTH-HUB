@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contact MenCare Health Hub with general platform enquiries.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Contact | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">CONTACT MENCARE</span>
+            <h1>How can we help?</h1>
+            <p>Use this form for general questions about the platform. This is not a clinical service and cannot provide personal medical advice.</p>
+        </section>
+        <section class="content-section content-card">
+            <h2>General enquiry</h2>
+            <p id="contactStatus" role="status" aria-live="polite">Contact form availability depends on the configured service.</p>
+            <form id="contactForm" class="content-form">
+                <label for="contactName">Name (optional)
+                    <input id="contactName" name="name" autocomplete="name" maxlength="100">
+                </label>
+                <label for="contactEmail">Email address
+                    <input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+                </label>
+                <label for="contactSubject">Subject
+                    <input id="contactSubject" name="subject" required maxlength="160">
+                </label>
+                <label for="contactMessage">Message
+                    <textarea id="contactMessage" name="message" required minlength="10" maxlength="2000" rows="6"></textarea>
+                </label>
+                <p class="content-note">Please do not include symptoms, diagnoses, medical records, or other sensitive health information.</p>
+                <button class="content-button" type="submit">Send enquiry</button>
+            </form>
+        </section>
+        <section class="content-section content-card">
+            <h2>Other contact channels</h2>
+            <p>Email and social-media contact details have not been configured for this development version. Use the form if the API is available, or contact the service operator through their published channels.</p>
+        </section>
+        <aside class="content-note">
+            <strong>Need medical help?</strong>
+            <p>This general enquiry form is not monitored for emergencies. Contact local emergency services or a qualified healthcare professional if you need urgent help.</p>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/contact.js" defer></script>
+</body>
+</html>

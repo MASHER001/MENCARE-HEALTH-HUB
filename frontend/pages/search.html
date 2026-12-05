@@ -22,113 +22,15 @@
 
     <!-- Main Styles -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+    <link rel="stylesheet" href="../css/search.css">
+    <script src="../js/components.js" defer></script>
 </head>
 
 <body>
 
-    <!-- =========================================
-         HEADER
-    ========================================== -->
-    <header class="site-header">
-
-        <div class="container header-inner">
-
-            <!-- Brand -->
-            <a
-                href="../index.html"
-                class="brand"
-                aria-label="MenCare Health Hub Home"
-            >
-                <div class="brand-logo">
-                    <img
-                        src="/frontend/assets/icons/image.png"
-                        alt="MenCare Health Hub Logo"
-                    >
-                </div>
-
-                <div class="brand-text">
-                    <span class="brand-name">MenCare</span>
-                    <span class="brand-subtitle">Health Hub</span>
-                </div>
-            </a>
-
-
-            <!-- Desktop Navigation -->
-            <nav class="desktop-nav" aria-label="Main navigation">
-
-                <a href="../index.html">Home</a>
-
-                <a href="health-topics.html">
-                    Health Topics
-                </a>
-
-                <a href="symptoms.html">
-                    Symptoms
-                </a>
-
-                <a href="healthcare.html">
-                    Healthcare
-                </a>
-
-                <a
-                    href="search.html"
-                    class="active"
-                    aria-current="page"
-                >
-                    Search
-                </a>
-
-            </nav>
-
-
-            <!-- Mobile Menu Button -->
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mobileNav"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
-
-
-        <!-- Mobile Navigation -->
-        <nav
-            class="mobile-nav"
-            id="mobileNav"
-            aria-label="Mobile navigation"
-        >
-
-            <a href="../index.html">Home</a>
-
-            <a href="health-topics.html">
-                Health Topics
-            </a>
-
-            <a href="symptoms.html">
-                Symptoms
-            </a>
-
-            <a href="healthcare.html">
-                Healthcare
-            </a>
-
-            <a
-                href="search.html"
-                class="active"
-                aria-current="page"
-            >
-                Search
-            </a>
-
-        </nav>
-
-    </header>
+    <div data-component="navbar"></div>
 
 
     <main>
@@ -238,6 +140,7 @@
                         urology
                     </button>.
                 </p>
+                <p class="content-note">Search currently uses development sample content. Results are not reviewed medical guidance; confirm health information with reliable sources and a qualified professional.</p>
 
             </div>
 
@@ -525,106 +428,7 @@
     </main>
 
 
-    <!-- =========================================
-         FOOTER
-    ========================================== -->
-    <footer class="site-footer">
-
-        <div class="container footer-grid">
-
-            <div class="footer-brand">
-
-                <a
-                    href="../index.html"
-                    class="footer-logo"
-                >
-
-                    <img
-                        src="/assets/logos/enscare logo.png"
-                        alt="MenCare Health Hub Logo"
-                    >
-
-                    <div>
-                        <strong>MenCare</strong>
-                        <span>Health Hub</span>
-                    </div>
-
-                </a>
-
-                <p>
-                    Men's health information made clearer
-                    and easier to understand.
-                </p>
-
-                <span class="footer-tagline">
-                    Learn. Understand. Take Care of Your Health.
-                </span>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h4>Explore</h4>
-
-                <a href="health-topics.html">
-                    Health Topics
-                </a>
-
-                <a href="symptoms.html">
-                    Symptoms
-                </a>
-
-                <a href="health-facts.html">
-                    Health Facts
-                </a>
-
-                <a href="myth-fact.html">
-                    Myth vs Fact
-                </a>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h4>Healthcare</h4>
-
-                <a href="healthcare.html">
-                    Find Healthcare
-                </a>
-
-                <a href="healthcare.html">
-                    Facilities
-                </a>
-
-                <a href="about.html">
-                    About MenCare
-                </a>
-
-                <a href="privacy.html">
-                    Privacy
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <div class="container footer-bottom">
-
-            <p>
-                © 2026 MenCare Health Hub.
-                Educational information only.
-            </p>
-
-            <a href="admin-login.html">
-                Admin
-            </a>
-
-        </div>
-
-    </footer>
+    <div data-component="footer"></div>
 
 
     <!-- Main JavaScript -->

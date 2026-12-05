@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search educational information about men's urological and reproductive health.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Health Education | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">HEALTH EDUCATION</span>
+            <h1>Understand your health, one topic at a time.</h1>
+            <p>Browse plain-language educational information. Content is not a diagnosis or a substitute for professional advice.</p>
+        </section>
+        <section class="content-section">
+            <aside class="content-note">
+                <strong>Have a question?</strong>
+                <p>Ask MenCare's assistant for general information grounded in reviewed sources. Your message is sent to an external AI provider only after you read the notice and consent.</p>
+                <a class="content-button" href="chat.html">Ask the health assistant</a>
+            </aside>
+            <div class="content-toolbar">
+                <label class="sr-only" for="articleSearch">Search health topics</label>
+                <input id="articleSearch" type="search" placeholder="Search by topic or keyword" autocomplete="off">
+                <label class="sr-only" for="articleCategory">Filter by category</label>
+                <select id="articleCategory">
+                    <option value="">All health areas</option>
+                    <option value="urological">Urological health</option>
+                    <option value="reproductive">Reproductive health</option>
+                    <option value="fertility">Fertility</option>
+                    <option value="prostate">Prostate health</option>
+                    <option value="urinary">Urinary health</option>
+                    <option value="sti">STI awareness</option>
+                    <option value="preventive">Preventive care</option>
+                </select>
+            </div>
+            <p id="articleStatus" class="content-status" role="status" aria-live="polite">Loading educational topics…</p>
+            <div id="articleList" class="content-grid"></div>
+        </section>
+        <aside class="content-note">
+            <strong>Content review</strong>
+            <p>Health information should be checked against the sources and review date shown on each topic. If a source or review date is not available, treat the information as unverified and confirm it with a qualified professional.</p>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/articles.js" defer></script>
+</body>
+</html>

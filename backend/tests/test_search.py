@@ -10,6 +10,7 @@ def test_search_endpoint_returns_grouped_results(monkeypatch):
         search_service,
         "global_search",
         lambda query, limit=10: {
+            "articles": [{"id": "0", "title": "BPH article"}],
             "conditions": [{"id": "1", "name": "BPH"}],
             "symptoms": [{"id": "2", "name": "weak stream"}],
             "facilities": [{"id": "3", "name": "Clinic"}],
@@ -23,7 +24,14 @@ def test_search_endpoint_returns_grouped_results(monkeypatch):
 
     assert response.status_code == 200
     data = response.json()
-    assert set(data) == {"conditions", "symptoms", "facilities", "health_facts", "myth_facts"}
+    assert set(data) == {
+        "articles",
+        "conditions",
+        "symptoms",
+        "facilities",
+        "health_facts",
+        "myth_facts",
+    }
     assert data["conditions"][0]["name"] == "BPH"
 
 

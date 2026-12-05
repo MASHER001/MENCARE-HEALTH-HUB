@@ -1,5 +1,38 @@
 # MenCare Health Hub 🩺
 
+## Frontend development
+
+The public site is a static HTML/CSS/vanilla JavaScript frontend. Serve the
+`frontend/` directory over HTTP (the shared navbar and footer are loaded as
+HTML partials, so opening pages directly with `file://` will not work):
+
+```powershell
+python -m http.server 5500 --directory frontend
+```
+
+Set `window.MENCARE_API_BASE_URL` before the page scripts load, or update the
+`meta[name="mencare-api-base"]` value on API-backed pages to point to a FastAPI
+deployment. Localhost uses the development API
+`http://localhost:8000/api/v1`; production defaults to the same-origin
+`/api/v1` path. When frontend and API are on separate hosts, configure
+`window.MENCARE_API_BASE_URL` with the deployed API base URL before `js/api.js`
+loads and allow the frontend's exact HTTPS origin in backend `CORS_ORIGINS`.
+No Supabase service-role key or administrator secret belongs in this frontend.
+
+The check-in holds no responses in browser storage and renders guidance on the
+current page only. The AI assistant keeps conversation context in page memory
+only, requires explicit consent before external processing, and shows its
+provider privacy notice first. Admin screens require a backend-issued admin
+token; the browser guard is a user-experience measure, not a replacement for
+API authorization.
+
+The backend provides the public article, campaign, contact, administrator,
+facility-verification, and assistant knowledge-review APIs. The separate
+administrator knowledge page supports source upload, editing, search, review,
+approval, rejection, and removal. Public facility details remain explicitly
+marked according to the backend verification status. Awareness examples are
+labeled as demo content.
+
 ### Men's Urological & Reproductive Health Education & Healthcare Information Platform
 
 > **Learn. Understand. Take Care of Your Health.**
@@ -407,7 +440,14 @@ Administrators can log in to manage system content.
 
 ## Deployment
 
-The application can be deployed using services such as:
+For a single-project Vercel deployment, import the repository root. The
+repository's Vercel configuration serves both the static frontend and FastAPI
+from the same origin; set production Supabase secrets and the exact HTTPS
+`CORS_ORIGINS` in Vercel's Environment Variables settings. The frontend calls
+`/api/v1` on that origin by default. See `backend/README.md` for required
+production settings and the Vercel rate-limiting caveat.
+
+For separate deployments, use services such as:
 
 * Vercel — Frontend
 * Suitable cloud hosting — Backend

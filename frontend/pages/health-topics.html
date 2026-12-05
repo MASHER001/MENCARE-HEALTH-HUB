@@ -22,6 +22,7 @@
 
     <!-- Main Styles -->
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 
     <!-- Page-specific Styles -->
     <style>
@@ -531,110 +532,12 @@
         }
 
     </style>
+    <script src="../js/components.js" defer></script>
 </head>
 
 <body>
 
-    <!-- =========================================================
-         HEADER
-    ========================================================== -->
-
-    <header class="site-header">
-
-        <div class="container header-inner">
-
-            <a
-                href="../index.html"
-                class="brand"
-                aria-label="MenCare Health Hub Home"
-            >
-
-                <div class="brand-logo">
-                    <img
-                        src="/frontend/assets/icons/image.png"
-                        alt="MenCare Health Hub Logo"
-                    >
-                </div>
-
-                <div class="brand-text">
-                    <span class="brand-name">MenCare</span>
-                    <span class="brand-subtitle">Health Hub</span>
-                </div>
-
-            </a>
-
-            <nav class="desktop-nav" aria-label="Main navigation">
-
-                <a href="../index.html">Home</a>
-
-                <a
-                    href="health-topics.html"
-                    class="active"
-                    aria-current="page"
-                >
-                    Health Topics
-                </a>
-
-                <a href="symptoms.html">
-                    Symptoms
-                </a>
-
-                <a href="healthcare.html">
-                    Healthcare
-                </a>
-
-                <a href="about.html">
-                    About
-                </a>
-
-            </nav>
-
-            <button
-                class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mobileNav"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-        </div>
-
-        <!-- Mobile Navigation -->
-
-        <nav
-            class="mobile-nav"
-            id="mobileNav"
-            aria-label="Mobile navigation"
-        >
-
-            <a href="../index.html">Home</a>
-
-            <a
-                href="health-topics.html"
-                class="active"
-            >
-                Health Topics
-            </a>
-
-            <a href="symptoms.html">
-                Symptoms
-            </a>
-
-            <a href="healthcare.html">
-                Healthcare
-            </a>
-
-            <a href="about.html">
-                About
-            </a>
-
-        </nav>
-
-    </header>
+    <div data-component="navbar"></div>
 
 
     <main class="topics-page">
@@ -1530,115 +1433,7 @@
     </main>
 
 
-    <!-- =========================================================
-         FOOTER
-    ========================================================== -->
-
-    <footer class="site-footer">
-
-        <div class="container footer-grid">
-
-            <div class="footer-brand">
-
-                <a
-                    href="../index.html"
-                    class="footer-logo"
-                >
-
-                    <img
-                        src="../assets/logos/enscare%20logo.png"
-                        alt="MenCare Health Hub Logo"
-                    >
-
-                    <div>
-
-                        <strong>MenCare</strong>
-
-                        <span>
-                            Health Hub
-                        </span>
-
-                    </div>
-
-                </a>
-
-                <p>
-                    Men's health information made clearer and easier
-                    to understand.
-                </p>
-
-                <small>
-                    Learn. Understand. Take Care of Your Health.
-                </small>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h4>
-                    Explore
-                </h4>
-
-                <a href="../index.html">
-                    Home
-                </a>
-
-                <a href="health-topics.html">
-                    Health Topics
-                </a>
-
-                <a href="symptoms.html">
-                    Symptoms
-                </a>
-
-                <a href="health-facts.html">
-                    Health Facts
-                </a>
-
-            </div>
-
-
-            <div class="footer-column">
-
-                <h4>
-                    Healthcare
-                </h4>
-
-                <a href="healthcare.html">
-                    Find Healthcare
-                </a>
-
-                <a href="about.html">
-                    About MenCare
-                </a>
-
-                <a href="privacy.html">
-                    Privacy
-                </a>
-
-                <a href="admin-login.html">
-                    Admin
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom container">
-
-            <p>
-                © 2026 MenCare Health Hub. Educational information only.
-            </p>
-
-            <p>
-                Not a diagnosis or substitute for professional medical advice.
-            </p>
-
-        </div>
-
-    </footer>
+    <div data-component="footer"></div>
 
 
     <!-- =========================================================
@@ -1795,54 +1590,8 @@
         });
 
 
-        /* =========================================================
-           MOBILE NAVIGATION
-        ========================================================== */
-
-        const menuToggle =
-            document.getElementById("menuToggle");
-
-        const mobileNav =
-            document.getElementById("mobileNav");
-
-
-        if (menuToggle && mobileNav) {
-
-            menuToggle.addEventListener("click", () => {
-
-                const isOpen =
-                    mobileNav.classList.toggle("open");
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    isOpen
-                );
-
-            });
-
-
-            const mobileLinks =
-                mobileNav.querySelectorAll("a");
-
-
-            mobileLinks.forEach(link => {
-
-                link.addEventListener("click", () => {
-
-                    mobileNav.classList.remove("open");
-
-                    menuToggle.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
-
-                });
-
-            });
-
-        }
-
     </script>
+    <script src="../js/main.js"></script>
 
 </body>
 </html>

@@ -153,7 +153,7 @@ document.addEventListener(
 
             logoutButton.addEventListener(
                 "click",
-                () => {
+                async () => {
 
                     const confirmed =
                         window.confirm(
@@ -166,59 +166,12 @@ document.addEventListener(
                     }
 
 
-                    /*
-                     * Temporary frontend logout.
-                     *
-                     * Later this will be replaced by
-                     * the FastAPI authentication flow.
-                     */
-
-                    localStorage.removeItem(
-                        "mencare_admin_token"
-                    );
-
-
-                    sessionStorage.removeItem(
-                        "mencare_admin_session"
-                    );
-
-
-                    window.location.href =
-                        "admin-login.html";
+                    await window.MenCareAdminAuth.logoutAndRedirect();
 
                 }
             );
 
         }
-
-
-        /* =================================================
-           CURRENT FRONTEND STATISTICS
-           
-           These values are temporary.
-           They will later come from FastAPI/Supabase.
-        ================================================== */
-
-        const dashboardStats = {
-
-            categories: 3,
-
-            conditions: 7,
-
-            symptoms: 6,
-
-            facilities: 0,
-
-            healthFacts: 0,
-
-            myths: 0
-
-        };
-
-
-        updateStatistics(
-            dashboardStats
-        );
 
 
         /* =================================================
@@ -264,54 +217,44 @@ document.addEventListener(
             };
 
 
-            if (elements.categories) {
-
-                elements.categories.textContent =
-                    stats.categories;
-
-            }
-
-
-            if (elements.conditions) {
-
-                elements.conditions.textContent =
-                    stats.conditions;
-
-            }
-
-
-            if (elements.symptoms) {
-
-                elements.symptoms.textContent =
-                    stats.symptoms;
-
-            }
-
-
-            if (elements.facilities) {
-
-                elements.facilities.textContent =
-                    stats.facilities;
-
-            }
-
-
-            if (elements.healthFacts) {
-
-                elements.healthFacts.textContent =
-                    stats.healthFacts;
-
-            }
-
-
-            if (elements.myths) {
-
-                elements.myths.textContent =
-                    stats.myths;
-
-            }
+            Object.keys(elements).forEach(key => {
+                if (elements[key]) elements[key].textContent = stats[key];
+            });
 
         }
+
+        document.addEventListener("menCareAdminReady", async () => {
+            const endpoints = {
+                categories: "/categories?limit=200",
+                conditions: "/conditions?limit=200",
+                symptoms: "/symptoms?limit=200",
+                facilities: "/facilities?limit=200",
+                healthFacts: "/health-facts?limit=200",
+                myths: "/myth-facts?limit=200"
+            };
+            const status = document.getElementById("dashboardStatsStatus");
+            const stats = {};
+            const unavailable = [];
+
+            await Promise.all(Object.entries(endpoints).map(async ([key, path]) => {
+                try {
+                    const records = await window.MenCareAdminAuth.request(path);
+                    if (!Array.isArray(records)) throw new Error("The API response was not a list.");
+                    stats[key] = records.length;
+                } catch (error) {
+                    stats[key] = "—";
+                    unavailable.push(`${key}: ${error.message}`);
+                }
+            }));
+
+            updateStatistics(stats);
+            if (status) {
+                status.className = unavailable.length ? "content-error" : "content-status";
+                status.textContent = unavailable.length
+                    ? `Some dashboard totals are unavailable. ${unavailable.join(" ")}`
+                    : "Dashboard totals are current.";
+            }
+        });
 
     }
 );

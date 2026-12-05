@@ -1,0 +1,27 @@
+-- Replace the email below with the verified Supabase Auth user to promote.
+-- Run only from the Supabase SQL editor as a trusted project owner.
+begin;
+
+update auth.users
+set raw_app_meta_data =
+    coalesce(raw_app_meta_data, '{}'::jsonb)
+    || '{"role":"administrator","is_active":true}'::jsonb
+where lower(email) = lower('admin@example.org');
+
+insert into public.admin_accounts (user_id, role_id, is_active)
+select u.id, r.id, true
+from auth.users u
+join public.admin_roles r on r.name = 'administrator'
+where lower(u.email) = lower('admin@example.org')
+on conflict (user_id) do update
+set role_id = excluded.role_id,
+    is_active = true;
+
+commit;
+
+-- Confirm exactly one account was provisioned:
+select u.email, r.name as role, a.is_active
+from public.admin_accounts a
+join auth.users u on u.id = a.user_id
+join public.admin_roles r on r.id = a.role_id
+where lower(u.email) = lower('admin@example.org');

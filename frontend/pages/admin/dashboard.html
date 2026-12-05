@@ -32,14 +32,15 @@
     >
 
     <!-- MenCare CSS -->
-    <link rel="stylesheet" href="/frontend/css/admin.css">
-    <link rel="stylesheet" href="/frontend/css/responsive.css">
-    <link rel="stylesheet" href="/frontend/css/animations.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/content-pages.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/animations.css">
 
 </head>
 
 
-<body class="admin-body">
+<body class="admin-body" data-admin-protected="true" hidden>
 
 
     <!-- =====================================================
@@ -62,13 +63,13 @@
             <div class="admin-brand">
 
                 <a
-                    href="../index.html"
+                    href="../../index.html"
                     class="admin-logo"
                     aria-label="MenCare Health Hub"
                 >
 
                     <img
-                        src="/assets/logos/enscare logo.png"
+                        src="../../assets/icons/image.png"
                         alt="MenCare Health Hub Logo"
                     >
 
@@ -194,7 +195,7 @@
 
 
                 <a
-                    href="facilities.html"
+                    href="workspace.html?view=services"
                     class="admin-nav-link"
                 >
 
@@ -240,6 +241,21 @@
 
                 </a>
 
+                <a href="workspace.html?view=articles" class="admin-nav-link">
+                    <span class="admin-nav-icon">✎</span>
+                    <span>Articles &amp; campaigns</span>
+                </a>
+
+                <a href="workspace.html?view=enquiries" class="admin-nav-link">
+                    <span class="admin-nav-icon">✉</span>
+                    <span>General enquiries</span>
+                </a>
+
+                <a href="workspace.html?view=administrators" class="admin-nav-link">
+                    <span class="admin-nav-icon">♙</span>
+                    <span>Administrators &amp; settings</span>
+                </a>
+
 
                 <span class="admin-nav-label">
                     PLATFORM
@@ -247,7 +263,7 @@
 
 
                 <a
-                    href="../index.html"
+                    href="../../index.html"
                     class="admin-nav-link"
                 >
 
@@ -267,20 +283,7 @@
             <!-- Sidebar bottom -->
             <div class="admin-sidebar-bottom">
 
-                <a
-                    href="settings.html"
-                    class="admin-nav-link"
-                >
 
-                    <span class="admin-nav-icon">
-                        ⚙
-                    </span>
-
-                    <span>
-                        Settings
-                    </span>
-
-                </a>
 
 
                 <button
@@ -350,7 +353,7 @@
                 <div class="admin-topbar-actions">
 
                     <a
-                        href="../index.html"
+                        href="../../index.html"
                         class="view-site-btn"
                     >
                         View Website
@@ -441,6 +444,10 @@
 
                     </div>
 
+                    <p id="dashboardStatsStatus" class="content-status" role="status" aria-live="polite">
+                        Waiting for administrator access…
+                    </p>
+
 
                     <div class="statistics-grid">
 
@@ -464,7 +471,7 @@
                                 class="stat-number"
                                 id="totalCategories"
                             >
-                                3
+                                —
                             </div>
 
                             <p>
@@ -494,7 +501,7 @@
                                 class="stat-number"
                                 id="totalConditions"
                             >
-                                7
+                                —
                             </div>
 
                             <p>
@@ -524,7 +531,7 @@
                                 class="stat-number"
                                 id="totalSymptoms"
                             >
-                                6
+                                —
                             </div>
 
                             <p>
@@ -554,7 +561,7 @@
                                 class="stat-number"
                                 id="totalFacilities"
                             >
-                                0
+                                —
                             </div>
 
                             <p>
@@ -584,7 +591,7 @@
                                 class="stat-number"
                                 id="totalHealthFacts"
                             >
-                                0
+                                —
                             </div>
 
                             <p>
@@ -614,7 +621,7 @@
                                 class="stat-number"
                                 id="totalMyths"
                             >
-                                0
+                                —
                             </div>
 
                             <p>
@@ -855,22 +862,15 @@
                                 </span>
 
                                 <h2>
-                                    Recent activity
+                                    Recent activity (sample only)
                                 </h2>
 
                             </div>
 
-                            <a
-                                href="activity.html"
-                                class="panel-link"
-                            >
-                                View all
-                                <span>→</span>
-                            </a>
-
                         </div>
 
 
+                        <p class="content-note">The activity below is illustrative demo data, not a live audit log.</p>
                         <div class="activity-list">
 
 
@@ -1009,7 +1009,7 @@
                                 </span>
 
                                 <h2>
-                                    Content summary
+                                    Content summary (sample only)
                                 </h2>
 
                             </div>
@@ -1017,6 +1017,7 @@
                         </div>
 
 
+                        <p class="content-note">These example category totals are not live database values.</p>
                         <div class="content-summary">
 
 
@@ -1183,9 +1184,11 @@
          JAVASCRIPT
     ====================================================== -->
 
-    <script src="/frontend/js/main.js"></script>
+    <script src="../../js/api.js"></script>
+    <script src="../../js/admin/auth.js"></script>
+    <script src="../../js/main.js"></script>
 
-    <script src="/frontend/js/admin/dashboard.js"></script>
+    <script src="../../js/admin/dashboard.js"></script>
 
 </body>
 

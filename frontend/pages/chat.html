@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask MenCare's evidence-based men's health education assistant.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Health Assistant | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">MENCARE HEALTH ASSISTANT</span>
+            <h1>Ask a health-education question.</h1>
+            <p>Get general information grounded in reviewed sources. The assistant is not a doctor, diagnostic tool, or emergency service.</p>
+        </section>
+        <section class="chat-layout content-section" aria-labelledby="assistant-heading">
+            <div class="chat-panel content-card">
+                <div class="chat-heading">
+                    <div>
+                        <h2 id="assistant-heading">Your conversation</h2>
+                        <p>English and Kiswahili are supported. No account is required.</p>
+                    </div>
+                    <button id="clearChat" class="content-button secondary" type="button">Clear conversation</button>
+                </div>
+                <div id="chatStatus" class="content-status" role="status" aria-live="polite">Loading privacy information…</div>
+                <div id="suggestions" class="chat-suggestions" aria-label="Suggested questions"></div>
+                <ol id="chatMessages" class="chat-messages" aria-label="Conversation" aria-live="polite"></ol>
+                <form id="chatForm" class="content-form chat-form">
+                    <label for="chatInput">Your question</label>
+                    <textarea id="chatInput" name="message" rows="3" maxlength="2000" required minlength="2" placeholder="Ask about men's urological, reproductive, sexual, or preventive health."></textarea>
+                    <div class="chat-consent">
+                        <input id="chatConsent" type="checkbox" required>
+                        <label for="chatConsent">I have read the provider notice below and consent to sending this message and conversation context to that provider for an answer.</label>
+                    </div>
+                    <button id="chatSend" class="content-button" type="submit" disabled>Send question</button>
+                </form>
+                <aside id="privacyNotice" class="content-note" aria-labelledby="privacyHeading">
+                    <strong id="privacyHeading">Before you ask</strong>
+                    <p id="privacyText">Loading the provider's privacy notice…</p>
+                </aside>
+            </div>
+            <aside class="chat-safety content-card">
+                <h2>Important safety information</h2>
+                <p>This service shares your question with the named external AI provider only after you consent. The provider may handle it under its own privacy policies. MenCare does not keep conversation transcripts. The conversation remains in this page until you clear it or leave.</p>
+                <p>Do not include your name, email, phone number, date of birth, precise address, or other identifying details.</p>
+                <p>If you may be experiencing an emergency, contact local emergency services or seek immediate in-person care. Do not wait for an online response.</p>
+                <p>For more information, browse <a href="articles.html">MenCare education</a> or the <a href="healthcare-services.html">healthcare directory</a>.</p>
+            </aside>
+        </section>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/chat.js" defer></script>
+</body>
+</html>

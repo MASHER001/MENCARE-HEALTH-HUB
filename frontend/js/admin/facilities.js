@@ -103,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         menuToggle.addEventListener(
             "click",
-            () => {
+            async () => {
 
                 const open =
                     sidebar.classList.toggle(
@@ -129,7 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         logoutBtn.addEventListener(
             "click",
-            () => {
+            async () => {
 
                 if (
                     !window.confirm(
@@ -140,17 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
 
-                localStorage.removeItem(
-                    "mencareAdminToken"
-                );
-
-                sessionStorage.removeItem(
-                    "mencareAdminToken"
-                );
-
-
-                window.location.href =
-                    "admin-login.html";
+                await window.MenCareAdminAuth.logoutAndRedirect();
 
             }
         );

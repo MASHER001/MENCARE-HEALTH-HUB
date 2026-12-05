@@ -55,14 +55,9 @@
       if (!href) return;
       if (/^(?:https?:|mailto:|tel:|#)/.test(href)) return;
       if (href.startsWith("../") || href.startsWith("/")) return;
+      if (prefix === "" && href === "index.html") return;
       if (!/\.html(?:[?#].*)?$/.test(href)) return;
       a.setAttribute("href", prefix + "pages/" + href);
-    });
-
-    // 3. Fix known admin-login path (footer links to sibling
-    //    admin-login.html; the real page is pages/admin/login.html)
-    doc.querySelectorAll("a[href$='admin-login.html']").forEach(a => {
-      a.setAttribute("href", prefix + "pages/admin/login.html");
     });
 
     return doc.body.innerHTML;

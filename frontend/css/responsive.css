@@ -9,7 +9,8 @@
   .desktop-nav { gap: 20px; }
   .desktop-nav a { font-size: 0.86rem; }
 
-  .footer-container {
+  .footer-container,
+  .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
   }
@@ -22,8 +23,8 @@
   }
 }
 
-/* ---------- ≤ 900px — switch to mobile nav ---------- */
-@media (max-width: 900px) {
+/* ---------- ≤ 1100px — switch to mobile nav ---------- */
+@media (max-width: 1100px) {
   .desktop-nav { display: none; }
   .menu-toggle { display: flex; }
   .mobile-nav  { display: block; }
@@ -43,7 +44,8 @@
     align-items: flex-start;
   }
 
-  .footer-container {
+  .footer-container,
+  .footer-grid {
     grid-template-columns: 1fr;
     gap: 28px;
     padding-top: 48px;

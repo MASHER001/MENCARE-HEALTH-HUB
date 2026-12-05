@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore clear, educational men's health facts from MenCare Health Hub.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Health Facts | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">KNOW YOUR HEALTH</span>
+            <h1>Health facts, explained clearly.</h1>
+            <p>Short educational information about prostate, urinary, and sexual health. These facts are not a substitute for professional medical advice.</p>
+        </section>
+        <section class="content-section" aria-labelledby="facts-heading">
+            <h2 id="facts-heading">Health facts</h2>
+            <label class="content-toolbar" for="factSearch">
+                <span class="sr-only">Search health facts</span>
+                <input id="factSearch" type="search" placeholder="Search health facts" autocomplete="off">
+            </label>
+            <div id="factStatus" class="content-status" role="status" aria-live="polite">Loading health facts…</div>
+            <div id="factGrid" class="content-grid"></div>
+        </section>
+        <aside class="content-note">
+            <strong>Remember</strong>
+            <p>Information on this site is general education. A qualified healthcare professional can assess your personal concerns.</p>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/facts-card.js" defer></script>
+</body>
+</html>

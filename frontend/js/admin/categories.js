@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (logoutBtn) {
 
-        logoutBtn.addEventListener("click", () => {
+        logoutBtn.addEventListener("click", async () => {
 
             const confirmed = confirm(
                 "Are you sure you want to logout?"
@@ -219,15 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (!confirmed) return;
 
-            localStorage.removeItem("adminToken");
-            localStorage.removeItem("adminUser");
-            localStorage.removeItem("adminLoggedIn");
-
-            sessionStorage.removeItem("adminToken");
-            sessionStorage.removeItem("adminUser");
-            sessionStorage.removeItem("adminLoggedIn");
-
-            window.location.href = "admin-login.html";
+            await window.MenCareAdminAuth.logoutAndRedirect();
 
         });
 

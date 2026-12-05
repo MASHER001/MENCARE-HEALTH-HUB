@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Learn about common urinary and reproductive health symptoms and when to seek professional care.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Symptoms | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">SYMPTOM AWARENESS</span>
+            <h1>Understand symptoms, without self-diagnosing.</h1>
+            <p>A symptom can have more than one cause. Use this information as an educational starting point and contact a qualified healthcare professional when you are concerned.</p>
+        </section>
+        <section class="content-section" aria-labelledby="symptoms-heading">
+            <h2 id="symptoms-heading">Common symptoms</h2>
+            <label class="content-toolbar" for="symptomSearch">
+                <span class="sr-only">Search symptoms</span>
+                <input id="symptomSearch" type="search" placeholder="Search symptoms" autocomplete="off">
+            </label>
+            <div id="symptomStatus" class="content-status" role="status" aria-live="polite">Loading symptoms…</div>
+            <div id="symptomList" class="content-grid"></div>
+        </section>
+        <aside class="content-note">
+            <strong>When to seek urgent care</strong>
+            <p>Get urgent medical help if you cannot pass urine, have blood in your urine with fever, severe pain, or feel seriously unwell. This page does not provide diagnosis or emergency triage.</p>
+            <a class="content-button" href="reproductive-health-check.html">Start a private check-in</a>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/symptoms.js" defer></script>
+</body>
+</html>

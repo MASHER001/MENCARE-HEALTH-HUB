@@ -1,0 +1,310 @@
+.search-hero {
+  padding: 5.5rem 0 4.5rem;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(113, 140, 126, 0.2), transparent 42%),
+    linear-gradient(160deg, var(--mc-surface), var(--mc-background));
+}
+
+.search-hero-inner {
+  max-width: 860px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--mc-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.search-hero h1 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+.search-hero p {
+  max-width: 660px;
+  color: var(--mc-text-muted);
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--mc-secondary);
+  font-size: 1.5rem;
+  pointer-events: none;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  min-height: 3.4rem;
+  padding: 0.8rem 3rem 0.8rem 2.8rem;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-white);
+  color: var(--mc-text);
+  font: inherit;
+}
+
+.search-input-wrapper input:focus {
+  border-color: var(--mc-primary);
+  outline: 3px solid rgba(24, 60, 53, 0.14);
+}
+
+.clear-search {
+  position: absolute;
+  right: 0.55rem;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mc-text-muted);
+  font-size: 1.4rem;
+}
+
+.search-helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  color: var(--mc-text-muted);
+  font-size: 0.88rem;
+}
+
+.suggestion-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mc-primary);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.search-results-section {
+  min-height: 26rem;
+  padding: 3.5rem 0;
+}
+
+.results-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.results-header h2 { margin-bottom: 0; }
+
+.results-count,
+.result-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--mc-prostate-light);
+  color: var(--mc-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.result-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.result-filter {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mc-text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.result-filter.active,
+.result-filter:hover {
+  border-color: var(--mc-primary);
+  background: var(--mc-primary);
+  color: var(--mc-white);
+}
+
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+
+.search-result-card {
+  padding: 1.25rem;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius);
+  background: var(--mc-surface);
+  box-shadow: var(--mc-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-result-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mc-shadow-lg);
+}
+
+.result-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.result-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mc-background);
+  color: var(--mc-primary);
+}
+
+.result-category.symptom,
+.result-icon.symptom { background: var(--mc-urinary-light); }
+.result-category.facility,
+.result-icon.facility { background: #e8eee8; }
+.result-category.fact,
+.result-icon.fact { background: #f5ead6; }
+.result-category.myth,
+.result-icon.myth { background: var(--mc-sti-light); }
+
+.search-result-card h3 { margin-bottom: 0.5rem; }
+.search-result-card p { color: var(--mc-text-muted); }
+
+.result-link {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  font-weight: 700;
+}
+
+.search-state {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.search-state h3 { margin-top: 0.8rem; }
+.search-state p { color: var(--mc-text-muted); }
+
+.state-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mc-prostate-light);
+  color: var(--mc-primary);
+  font-size: 1.7rem;
+}
+
+.search-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.8rem;
+  max-width: 760px;
+  margin: 1.8rem auto 0;
+  text-align: left;
+}
+
+.search-category-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border: 1px solid var(--mc-border);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-surface);
+}
+
+.category-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--mc-primary);
+}
+
+.urinary-dot { background: var(--mc-secondary); }
+.sti-dot { background: var(--mc-accent); }
+.healthcare-dot { background: #59756a; }
+.fact-dot { background: #b98232; }
+.myth-dot { background: #9c6256; }
+
+.loading-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 auto;
+  border: 3px solid var(--mc-border);
+  border-top-color: var(--mc-primary);
+  border-radius: 50%;
+  animation: search-spin 0.8s linear infinite;
+}
+
+@keyframes search-spin {
+  to { transform: rotate(360deg); }
+}
+
+.search-note-section {
+  padding: 0 0 4rem;
+}
+
+.search-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.3rem;
+  border-left: 4px solid var(--mc-accent);
+  border-radius: var(--mc-radius-sm);
+  background: var(--mc-surface);
+}
+
+.search-note-icon {
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mc-primary);
+  color: var(--mc-white);
+  font-weight: 700;
+}
+
+.search-note h3 { margin-bottom: 0.35rem; }
+.search-note p { margin: 0; color: var(--mc-text-muted); }
+
+@media (max-width: 600px) {
+  .search-hero { padding: 3.5rem 0; }
+  .search-form { grid-template-columns: 1fr; }
+  .search-submit { min-height: 3rem; }
+  .results-header { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find healthcare facilities and services relevant to men's health.">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Healthcare Services | MenCare Health Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/content-pages.css">
+</head>
+<body>
+    <div data-component="navbar"></div>
+    <main class="content-page">
+        <section class="content-hero">
+            <span class="eyebrow">HEALTHCARE NAVIGATION</span>
+            <h1>Explore healthcare services.</h1>
+            <p>Use the facility directory to find services, then contact a facility directly to confirm availability, costs, and opening hours.</p>
+        </section>
+        <section class="content-section" aria-labelledby="facilities-heading">
+            <h2 id="facilities-heading">Healthcare facilities</h2>
+            <div class="content-toolbar">
+                <label for="facilityLocation">Search by location</label>
+                <input id="facilityLocation" type="search" placeholder="Town, county, or address" autocomplete="off">
+                <label for="facilityType">Facility type</label>
+                <select id="facilityType">
+                    <option value="">All facility types</option>
+                    <option value="hospital">Hospital</option>
+                    <option value="clinic">Clinic</option>
+                    <option value="health centre">Health centre</option>
+                    <option value="laboratory">Laboratory</option>
+                </select>
+                <label for="serviceFilter">Filter by service</label>
+                <select id="serviceFilter">
+                    <option value="">All services</option>
+                    <option value="urology">Urology</option>
+                    <option value="sexual health">Sexual health</option>
+                    <option value="sti testing">STI testing</option>
+                    <option value="general medical">General medical</option>
+                </select>
+            </div>
+            <div id="facilityStatus" class="content-status" role="status" aria-live="polite">Loading facilities…</div>
+            <div id="facilityList" class="content-grid"></div>
+        </section>
+        <aside class="content-note">
+            <strong>Directory information</strong>
+            <p>Facility details and service listings have not been independently verified by MenCare. Contact the provider to confirm services, opening hours, appointment availability, and costs before visiting.</p>
+        </aside>
+    </main>
+    <div data-component="footer"></div>
+    <script src="../js/components.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/healthcare.js" defer></script>
+</body>
+</html>

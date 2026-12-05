@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Explore healthcare facilities that provide urology-related services and professional evaluation.",
             keywords:
                 "urology urologist prostate urinary healthcare hospital clinic",
-            link: "healthcare.html?service=urology",
+            link: "healthcare-services.html?service=urology",
             icon: "H"
         },
 
@@ -251,7 +251,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Find facilities that may provide sexually transmitted infection testing and healthcare services.",
             keywords:
                 "sti testing sexual health clinic hospital testing",
-            link: "healthcare.html?service=sti",
+            link: "healthcare-services.html?service=sti",
             icon: "H"
         },
 
@@ -264,7 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Find healthcare facilities offering general medical services.",
             keywords:
                 "general medical clinic hospital doctor healthcare facility",
-            link: "healthcare.html?service=general",
+            link: "healthcare-services.html?service=general",
             icon: "H"
         },
 
@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "BPH and prostate cancer are different health conditions and should not be treated as the same.",
             keywords:
                 "bph prostate cancer myth fact prostate",
-            link: "myth-fact.html#bph-cancer",
+            link: "myth-facts.html#bph-cancer",
             icon: "M"
         },
 
@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Some STIs may cause few or no noticeable symptoms, so professional testing can be important.",
             keywords:
                 "sti symptoms visible myth testing sexual health",
-            link: "myth-fact.html#sti-symptoms",
+            link: "myth-facts.html#sti-symptoms",
             icon: "M"
         }
 

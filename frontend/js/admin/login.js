@@ -16,9 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const passwordInput =
         document.getElementById("adminPassword");
 
-    const rememberInput =
-        document.getElementById("rememberAdmin");
-
     const passwordToggle =
         document.getElementById("passwordToggle");
 
@@ -45,19 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const forgotPassword =
         document.getElementById("forgotPassword");
-
-
-    /* =================================
-       DEMO ADMIN
-       
-       TEMPORARY FRONTEND TESTING ONLY
-    ================================== */
-
-    const DEMO_EMAIL =
-        "admin@mencare.org";
-
-    const DEMO_PASSWORD =
-        "admin123";
 
 
     /* =================================
@@ -267,20 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =================================
-       DEMO LOGIN
-    ================================== */
-
-    function demoLogin(email, password) {
-
-        return (
-            email === DEMO_EMAIL &&
-            password === DEMO_PASSWORD
-        );
-
-    }
-
-
-    /* =================================
        LOGIN SUBMIT
     ================================== */
 
@@ -321,93 +291,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
 
-                /*
-                 * Small delay to simulate
-                 * authentication request.
-                 */
-
-                await new Promise(
-                    resolve =>
-                        setTimeout(
-                            resolve,
-                            700
-                        )
-                );
-
-
-                /* Demo authentication */
-
-                if (
-                    demoLogin(
-                        email,
-                        password
-                    )
-                ) {
-
-                    const adminSession = {
-                        email: email,
-                        role: "admin",
-                        loggedIn: true,
-                        loginTime:
-                            new Date().toISOString()
-                    };
-
-
-                    const storage =
-                        rememberInput.checked
-                            ? localStorage
-                            : sessionStorage;
-
-
-                    storage.setItem(
-                        "mencareAdminSession",
-                        JSON.stringify(
-                            adminSession
-                        )
+                try {
+                    const result = await window.MenCareApi.request(
+                        "/auth/login",
+                        {
+                            method: "POST",
+                            body: JSON.stringify({ email, password })
+                        }
                     );
-
-
-                    buttonText.textContent =
-                        "Success!";
-
-
-                    spinner.classList.remove(
-                        "active"
+                    window.MenCareAdminAuth.saveSession(
+                        result.access_token
                     );
-
-
-                    /*
-                     * Redirect to dashboard
-                     */
-
-                    setTimeout(() => {
-
-                        window.location.href =
-                            "dashboard.html";
-
-                    }, 350);
-
-
-                } else {
-
-                    submitButton.disabled =
-                        false;
-
-                    buttonText.textContent =
-                        "Sign In";
-
-                    spinner.classList.remove(
-                        "active"
-                    );
-
-
-                    showAlert(
-                        "The email or password you entered is incorrect."
-                    );
-
-
+                    window.location.href = "dashboard.html";
+                } catch (error) {
+                    submitButton.disabled = false;
+                    buttonText.textContent = "Sign In";
+                    spinner.classList.remove("active");
+                    showAlert(error.message);
                     passwordInput.focus();
-
                 }
 
             }
@@ -429,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 event.preventDefault();
 
                 showAlert(
-                    "Password recovery will be available when the backend authentication system is connected."
+                    "For password recovery, please contact your system administrator."
                 );
 
             }

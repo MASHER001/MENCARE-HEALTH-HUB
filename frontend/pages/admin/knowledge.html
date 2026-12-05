@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="mencare-api-base" content="http://localhost:8000/api/v1">
+    <title>Knowledge Review | MenCare Admin</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/content-pages.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body data-admin-protected="true" hidden>
+    <main class="content-page admin-workspace">
+        <header class="content-hero">
+            <a class="admin-back-link" href="dashboard.html">← Admin dashboard</a>
+            <span class="eyebrow">AUTHENTICATED ADMINISTRATION</span>
+            <h1>Assistant knowledge review</h1>
+            <p>Only approved sources are available to the public assistant. Verify source provenance, rights, currency, and clinical accuracy before approval.</p>
+            <button id="adminLogout" class="content-button secondary" type="button">Sign out</button>
+        </header>
+        <nav class="admin-workspace-nav" aria-label="Admin workspace">
+            <a href="workspace.html?view=articles">Articles</a>
+            <a href="workspace.html?view=campaigns">Campaigns</a>
+            <a href="workspace.html?view=services">Facilities</a>
+            <a href="knowledge.html" aria-current="page">Assistant knowledge</a>
+        </nav>
+        <section class="content-section content-card">
+            <div class="admin-workspace-toolbar">
+                <label for="knowledgeSearch">Search
+                    <input id="knowledgeSearch" type="search" autocomplete="off">
+                </label>
+                <label for="knowledgeStatusFilter">Review status
+                    <select id="knowledgeStatusFilter">
+                        <option value="">All statuses</option>
+                        <option value="draft">Draft</option>
+                        <option value="in_review">In review</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                        <option value="archived">Archived</option>
+                    </select>
+                </label>
+                <button id="knowledgeAdd" class="content-button" type="button">Add source</button>
+            </div>
+            <p id="knowledgeStatus" class="content-status" role="status" aria-live="polite">Loading knowledge sources…</p>
+            <div class="admin-table-wrap">
+                <table class="admin-content-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Title and source</th>
+                            <th scope="col">Topic</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Reviewed</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="knowledgeRows"></tbody>
+                </table>
+            </div>
+            <div class="admin-workspace-pagination">
+                <button id="knowledgePrevious" class="content-button secondary" type="button">Previous</button>
+                <span id="knowledgePage" aria-live="polite">Page 1</span>
+                <button id="knowledgeNext" class="content-button secondary" type="button">Next</button>
+            </div>
+        </section>
+        <dialog id="knowledgeDialog" aria-labelledby="knowledgeDialogTitle">
+            <form id="knowledgeForm" class="content-form" method="dialog">
+                <h2 id="knowledgeDialogTitle">Add knowledge source</h2>
+                <label for="knowledgeTitle">Source title
+                    <input id="knowledgeTitle" name="title" required minlength="3" maxlength="250">
+                </label>
+                <label for="knowledgeUrl">Official HTTPS source URL
+                    <input id="knowledgeUrl" name="source_url" type="url" required maxlength="2048" placeholder="https://www.who.int/...">
+                </label>
+                <label for="knowledgePublisher">Publisher
+                    <input id="knowledgePublisher" name="publisher" required minlength="2" maxlength="200">
+                </label>
+                <label for="knowledgePublished">Publication date (optional)
+                    <input id="knowledgePublished" name="publication_date" type="date">
+                </label>
+                <label for="knowledgeTopic">Health topic
+                    <input id="knowledgeTopic" name="topic" required minlength="2" maxlength="120">
+                </label>
+                <label for="knowledgeVersion">Document version
+                    <input id="knowledgeVersion" name="version" required maxlength="60" placeholder="Edition or review version">
+                </label>
+                <label id="knowledgeFileLabel" for="knowledgeFile">Upload UTF-8 .txt or .md (optional)
+                    <input id="knowledgeFile" name="file" type="file" accept=".txt,.md,text/plain,text/markdown">
+                </label>
+                <label for="knowledgeContent">Document text (minimum 50 characters)
+                    <textarea id="knowledgeContent" name="content" rows="10" minlength="50" maxlength="100000"></textarea>
+                </label>
+                <p id="knowledgeFormStatus" role="status" aria-live="polite"></p>
+                <div class="content-inline-links">
+                    <button id="knowledgeSave" class="content-button" type="submit">Save draft</button>
+                    <button id="knowledgeCancel" class="content-button secondary" type="button">Cancel</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+    <script src="../../js/api.js" defer></script>
+    <script src="../../js/admin/auth.js" defer></script>
+    <script src="../../js/admin/knowledge.js" defer></script>
+</body>
+</html>
