@@ -24,7 +24,7 @@ def _protect_last_administrator(target_account: dict[str, Any]) -> None:
     active_accounts = (
         get_admin_client()
         .table("admin_accounts")
-        .select("user_id,admin_roles(name)")
+        .select("user_id,admin_roles:mc_admin_roles(name)")
         .eq("is_active", True)
         .execute()
         .data
@@ -103,7 +103,7 @@ def list_admin_users(
     accounts = (
         client
         .table("admin_accounts")
-        .select("user_id,is_active,admin_roles(name)")
+        .select("user_id,is_active,admin_roles:mc_admin_roles(name)")
         .order("created_at", desc=True)
         .range((page - 1) * limit, page * limit - 1)
         .execute()
@@ -207,7 +207,7 @@ def update_admin(
     existing = (
         get_admin_client()
         .table("admin_accounts")
-        .select("user_id,is_active,admin_roles(name)")
+        .select("user_id,is_active,admin_roles:mc_admin_roles(name)")
         .eq("user_id", str(user_id))
         .limit(1)
         .execute()
@@ -279,7 +279,7 @@ def delete_admin(
     existing = (
         get_admin_client()
         .table("admin_accounts")
-        .select("user_id,is_active,admin_roles(name)")
+        .select("user_id,is_active,admin_roles:mc_admin_roles(name)")
         .eq("user_id", str(user_id))
         .limit(1)
         .execute()

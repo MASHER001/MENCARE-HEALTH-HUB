@@ -156,7 +156,7 @@ def get_admin_account(user_id: str) -> dict[str, Any] | None:
         rows = (
             get_admin_client()
             .table("admin_accounts")
-            .select("is_active,admin_roles(name,permissions)")
+            .select("is_active,admin_roles:mc_admin_roles(name,permissions)")
             .eq("user_id", user_id)
             .eq("is_active", True)
             .limit(1)
