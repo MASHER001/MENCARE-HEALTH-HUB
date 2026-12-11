@@ -6,6 +6,9 @@
       title: "Manage educational articles",
       description: "Draft, edit, publish, and archive educational articles. Add sources and review dates before publication.",
       endpoint: "/articles",
+      readPermission: "content:read",
+      writePermission: "content:write",
+      reviewPermission: "content:review",
       fields: [
         ["title", "Title", true],
         ["category", "Health category", true],
@@ -20,6 +23,8 @@
       title: "Manage awareness campaigns",
       description: "Maintain campaign and event details. Confirm dates, organizers, and resources before publication.",
       endpoint: "/campaigns",
+      readPermission: "campaigns:read",
+      writePermission: "campaigns:write",
       fields: [
         ["title", "Campaign or event title", true],
         ["summary", "Description", true],
@@ -34,6 +39,8 @@
       title: "Facilities and listed services",
       description: "Maintain facility contact details and service listings. The current API has no verification-status field, so listings remain unverified.",
       endpoint: "/facilities",
+      readPermission: "facilities:read",
+      writePermission: "facilities:write",
       fields: [
         ["name", "Facility name", true],
         ["location", "Town or area", false],
@@ -50,6 +57,8 @@
       title: "General enquiries",
       description: "Review platform enquiries. Handle contact information carefully and do not add health details to notes.",
       endpoint: "/contact/submissions",
+      readPermission: "enquiries:read",
+      writePermission: "enquiries:manage",
       fields: [
         ["name", "Name", false, true],
         ["email", "Email", false, true],
@@ -59,12 +68,15 @@
         ["admin_note", "Administrative note", false]
       ],
       allowCreate: false,
-      allowDelete: true
+      allowDelete: true,
+      allowArchive: false
     },
     administrators: {
       title: "Administrator accounts and roles",
       description: "Account creation and role changes must be enforced by the authenticated backend. Never store administrator passwords in this frontend.",
       endpoint: "/admin/users",
+      readPermission: "admins:manage",
+      writePermission: "admins:manage",
       fields: [
         ["email", "Administrator email", true],
         ["role", "Role", true],
@@ -75,6 +87,7 @@
       title: "Profile and system settings",
       description: "Authenticated administrator profile. System-level settings are managed by the deployment operator.",
       endpoint: "/admin/me",
+      readPermission: null,
       profile: true
     }
   };
@@ -102,6 +115,10 @@
     let page = 0;
     let editingId = null;
     const pageSize = 10;
+    let canWrite = false;
+    let canReview = false;
+    let reviewerMode = false;
+    let hasViewAccess = true;
 
     title.textContent = config.title;
     description.textContent = config.description;
@@ -114,6 +131,33 @@
       next.hidden = true;
     }
     if (config.allowCreate === false) addButton.hidden = true;
+    document.addEventListener("menCareAdminReady", event => {
+      const can = window.MenCareAdminAuth.can;
+      if (config.readPermission && !can(config.readPermission)) {
+        hasViewAccess = false;
+        document.body.replaceChildren();
+        const main = document.createElement("main"); main.className = "content-page content-card";
+        const heading = document.createElement("h1"); heading.textContent = "You do not have access to this workspace";
+        const back = document.createElement("a"); back.href = "dashboard.html"; back.textContent = "Return to dashboard";
+        main.append(heading, back); document.body.hidden = false; document.body.append(main); return;
+      }
+      canWrite = Boolean(config.writePermission && can(config.writePermission));
+      canReview = Boolean(config.reviewPermission && can(config.reviewPermission));
+      reviewerMode = config === views.articles && !canWrite && canReview;
+      if (config === views.articles && canWrite && !can("content:publish")) {
+        config.fields = config.fields.filter(([key]) => !["status", "reviewed_at"].includes(key));
+        fields.querySelectorAll("#field-status, #field-reviewed_at").forEach(input => input.closest("label")?.remove());
+      }
+      addButton.hidden = !canWrite || config.allowCreate === false;
+      if (reviewerMode) {
+        config.fields = config.fields.filter(([key]) => key !== "status");
+        config.fields.push(["review_status", "Review status", false], ["reviewed_at", "Reviewed date", false]);
+        config.fields = config.fields.filter(([key], index, all) => all.findIndex(field => field[0] === key) === index);
+      }
+      if (!canWrite || config.profile) {
+        document.querySelectorAll("#workspaceDialog, #workspaceAdd").forEach(element => { if (element.id === "workspaceDialog") element.remove(); });
+      }
+    });
     document.getElementById("adminLogout").addEventListener("click", async () => {
       if (!window.confirm("Sign out of the admin workspace?")) return;
       await window.MenCareAdminAuth.logoutAndRedirect();
@@ -190,6 +234,9 @@
       if (typeof payload.services === "string") {
         payload.services = payload.services.split(",").map(value => value.trim()).filter(Boolean);
       }
+      if (typeof payload.sources === "string") {
+        payload.sources = payload.sources.split(/\r?\n|,/).map(value => value.trim()).filter(Boolean);
+      }
       if (typeof payload.is_active === "string") payload.is_active = payload.is_active === "true";
       config.fields.forEach(([key, , required]) => {
         if (!required && payload[key] === "") delete payload[key];
@@ -214,7 +261,7 @@
       }
     });
 
-    document.addEventListener("menCareAdminReady", load);
+    document.addEventListener("menCareAdminReady", () => { if (hasViewAccess) load(); });
 
     async function load() {
       status.className = "content-status";
@@ -247,7 +294,8 @@
       page = Math.min(page, pages - 1);
       const current = filtered.slice(page * pageSize, (page + 1) * pageSize);
       const columns = config.fields.map(([key]) => key);
-      head.replaceChildren(makeRow(columns, true, true));
+      const showActions = canWrite || (reviewerMode && canReview);
+      head.replaceChildren(makeRow(columns, true, showActions));
       body.replaceChildren(...current.map(record => makeRecordRow(record, columns)));
       pageLabel.textContent = `Page ${page + 1} of ${pages}`;
       previous.disabled = page === 0;
@@ -266,12 +314,16 @@
       });
       const actions = document.createElement("td");
       actions.className = "admin-row-actions";
-      actions.append(button("Edit", () => openEditor(record)));
-      if (record.status && record.status !== "archived") {
+      if (canWrite) actions.append(button("Edit", () => openEditor(record)));
+      if (reviewerMode && canReview) {
+        actions.append(button("Approve", () => reviewArticle(record, "approved")));
+        actions.append(button("Request changes", () => reviewArticle(record, "rejected")));
+      }
+      if (canWrite && config.allowArchive !== false && record.status && record.status !== "archived") {
         actions.append(button("Archive", () => archive(record)));
       }
-      if (config.allowDelete) actions.append(button("Delete", () => remove(record)));
-      row.append(actions);
+      if (canWrite && config.allowDelete) actions.append(button("Delete", () => remove(record)));
+      if (canWrite || (reviewerMode && canReview)) row.append(actions);
       return row;
     }
 
@@ -323,8 +375,20 @@
       }
     }
 
+    async function reviewArticle(record, reviewStatus) {
+      const action = reviewStatus === "approved" ? "approve" : "request changes for";
+      if (!window.confirm(`${action} "${record.title || "this article"}"?`)) return;
+      try {
+        await window.MenCareAdminAuth.request(`${config.endpoint}/${encodeURIComponent(record.id)}`, {
+          method: "PUT", body: JSON.stringify({ review_status: reviewStatus, reviewed_at: new Date().toISOString() })
+        });
+        await load();
+      } catch (error) { setError(`Could not save review: ${error.message}`); }
+    }
+
     async function remove(record) {
-      if (!window.confirm("Delete this enquiry? This action cannot be undone.")) return;
+      const label = record.name || record.title || record.email || "this record";
+      if (!window.confirm(`Delete "${label}"? This action cannot be undone.`)) return;
       try {
         await window.MenCareAdminAuth.request(`${config.endpoint}/${encodeURIComponent(record.id)}`, { method: "DELETE" });
         await load();

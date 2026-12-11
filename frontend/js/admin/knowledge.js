@@ -19,12 +19,16 @@
     let offset = 0;
     let editingId = null;
     let debounce = 0;
+    let canWrite = false;
+    let canReview = false;
+    let canManage = false;
 
     document.getElementById("adminLogout").addEventListener("click", async () => {
       if (!window.confirm("Sign out of the admin workspace?")) return;
       await window.MenCareAdminAuth.logoutAndRedirect();
     });
-    document.getElementById("knowledgeAdd").addEventListener("click", () => openEditor());
+    const addButton = document.getElementById("knowledgeAdd");
+    addButton.addEventListener("click", () => openEditor());
     document.getElementById("knowledgeCancel").addEventListener("click", () => dialog.close());
     search.addEventListener("input", () => {
       window.clearTimeout(debounce);
@@ -35,7 +39,13 @@
     next.addEventListener("click", () => { offset += pageSize; load(); });
     file.addEventListener("change", updateContentRequirement);
     form.addEventListener("submit", saveDocument);
-    document.addEventListener("menCareAdminReady", load);
+    document.addEventListener("menCareAdminReady", () => {
+      canWrite = window.MenCareAdminAuth.can("knowledge:write");
+      canReview = window.MenCareAdminAuth.can("knowledge:review");
+      canManage = window.MenCareAdminAuth.can("knowledge:manage");
+      addButton.hidden = !canWrite;
+      load();
+    });
 
     function updateContentRequirement() {
       content.required = editingId !== null || !file.files.length;
@@ -157,16 +167,17 @@
         : "Not reviewed";
       const actions = document.createElement("td");
       actions.className = "admin-row-actions";
-      actions.append(makeButton("Edit", () => openEditor(record)));
-      if (record.status === "draft" || record.status === "rejected") {
+      if (canWrite) actions.append(makeButton("Edit", () => openEditor(record)));
+      if (canWrite && (record.status === "draft" || record.status === "rejected")) {
         actions.append(makeButton("Submit for review", () => transition(record, "submit-review")));
       }
-      if (record.status === "in_review") {
+      if (canReview && record.status === "in_review") {
         actions.append(makeButton("Approve", () => transition(record, "approve")));
         actions.append(makeButton("Reject", () => transition(record, "reject")));
       }
-      actions.append(makeButton("Remove", () => remove(record)));
-      row.append(titleCell, topic, reviewStatus, reviewDate, actions);
+      if (canManage) actions.append(makeButton("Remove", () => remove(record)));
+      row.append(titleCell, topic, reviewStatus, reviewDate);
+      if (canWrite || canReview || canManage) row.append(actions);
       return row;
     }
 

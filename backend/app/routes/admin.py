@@ -45,6 +45,13 @@ def _protect_last_administrator(target_account: dict[str, Any]) -> None:
 
 @router.get("/admin/me", summary="Return the currently authenticated admin profile")
 def get_admin_profile(user=Depends(require_admin_user)):
+    account = user.get("admin_account") or {}
+    role_row = account.get("admin_roles") or {}
+    permissions = role_row.get("permissions")
+    if not isinstance(permissions, list):
+        from app.core.security import ROLE_PERMISSIONS
+
+        permissions = sorted(ROLE_PERMISSIONS.get(user_role(user), set()))
     return {
         "id": user.get("id"),
         "email": user.get("email"),
@@ -52,6 +59,7 @@ def get_admin_profile(user=Depends(require_admin_user)):
         "is_active": (user.get("app_metadata") or {}).get("is_active", True),
         "created_at": user.get("created_at"),
         "last_sign_in_at": user.get("last_sign_in_at"),
+        "permissions": permissions,
         "is_admin": True,
     }
 

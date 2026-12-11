@@ -235,8 +235,18 @@ document.addEventListener(
             const status = document.getElementById("dashboardStatsStatus");
             const stats = {};
             const unavailable = [];
+            const can = window.MenCareAdminAuth.can;
+            const contentKeys = ["categories", "conditions", "symptoms", "healthFacts", "myths"];
+            contentKeys.forEach(key => {
+                const card = document.querySelector(`.stat-${({ healthFacts: "facts" })[key] || key}`)?.closest(".stat-card");
+                if (card && !can("content:read")) card.hidden = true;
+            });
+            const facilityCard = document.querySelector(".stat-facilities")?.closest(".stat-card");
+            if (facilityCard && !can("facilities:read")) facilityCard.hidden = true;
 
-            await Promise.all(Object.entries(endpoints).map(async ([key, path]) => {
+            await Promise.all(Object.entries(endpoints).filter(([key]) =>
+                key === "facilities" ? can("facilities:read") : can("content:read")
+            ).map(async ([key, path]) => {
                 try {
                     const records = await window.MenCareAdminAuth.request(path);
                     if (!Array.isArray(records)) throw new Error("The API response was not a list.");
