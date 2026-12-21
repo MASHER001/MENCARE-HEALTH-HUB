@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import CategoryFilter from '../components/CategoryFilter';
 import HealthFactCard from '../components/HealthFactCard';
 import SearchBar from '../components/SearchBar';
-import { categoryOptions, healthFacts as mockHealthFacts } from '../data/mockData';
+import { categoryOptions } from '../data/mockData';
 import { getHealthFacts } from '../services/api';
 
 export default function HealthFacts() {
@@ -11,44 +11,42 @@ export default function HealthFacts() {
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
-  const [usingFallback, setUsingFallback] = useState(false);
+
+  const loadFacts = useCallback(async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      const response = await getHealthFacts();
+      const data = Array.isArray(response) ? response : response?.items || [];
+      setFacts(Array.isArray(data) ? data : []);
+    } catch (requestError) {
+      setFacts([]);
+      setError(requestError?.message || 'Unable to load health facts right now.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const loadFacts = async () => {
-      setLoading(true);
-
-      try {
-        const response = await getHealthFacts();
-        const data = Array.isArray(response)
-          ? response
-          : response?.items || response?.data || mockHealthFacts;
-
-        setFacts(Array.isArray(data) && data.length > 0 ? data : mockHealthFacts);
-        setUsingFallback(false);
-        setError('');
-      } catch (requestError) {
-        setFacts(mockHealthFacts);
-        setUsingFallback(true);
-        setError('Previewing sample health education content.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
     loadFacts();
-  }, []);
+  }, [loadFacts]);
 
   const filteredFacts = useMemo(() => {
     const keyword = searchTerm.trim().toLowerCase();
 
     return facts.filter((item) => {
-      const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+      const category = item.category || '';
+      const description = item.description || '';
+      const source = item.source || '';
+      const title = item.title || '';
+      const matchesCategory = activeCategory === 'All' || category === activeCategory;
       const matchesText =
         !keyword ||
-        item.title.toLowerCase().includes(keyword) ||
-        item.description.toLowerCase().includes(keyword) ||
-        item.category.toLowerCase().includes(keyword) ||
-        item.source.toLowerCase().includes(keyword);
+        title.toLowerCase().includes(keyword) ||
+        description.toLowerCase().includes(keyword) ||
+        category.toLowerCase().includes(keyword) ||
+        source.toLowerCase().includes(keyword);
 
       return matchesCategory && matchesText;
     });
@@ -60,7 +58,7 @@ export default function HealthFacts() {
         <div className="hero">
           <h1>Health Facts</h1>
           <p className="page-description">
-            Explore brief, evidence-based education about common urinary, prostate, sexual, and STI-related health topics. The content is designed to support understanding and informed conversations with healthcare professionals.
+            Explore brief, evidence-based education about common urinary, prostate, sexual, and STI-related health topics. The content supports understanding and informed conversations with healthcare professionals. It is for education only, not diagnosis or treatment.
           </p>
         </div>
       </header>
@@ -78,30 +76,31 @@ export default function HealthFacts() {
         />
       </div>
 
-      {error ? <div className="error-banner">{error}</div> : null}
-
       {loading ? (
         <div className="loading-box">Loading health facts...</div>
       ) : null}
 
-      {!loading && filteredFacts.length === 0 ? (
+      {!loading && error ? (
+        <div className="error-banner" role="alert">
+          <span>{error}</span>
+          <button type="button" className="secondary-btn" onClick={loadFacts}>
+            Try again
+          </button>
+        </div>
+      ) : null}
+
+      {!loading && !error && filteredFacts.length === 0 ? (
         <div className="empty-state">
           No health facts match your current search. Try another keyword or category.
         </div>
       ) : null}
 
-      {!loading && filteredFacts.length > 0 ? (
+      {!loading && !error && filteredFacts.length > 0 ? (
         <section className="cards-grid" aria-live="polite">
           {filteredFacts.map((item) => (
             <HealthFactCard key={item.id || item.title} item={item} />
           ))}
         </section>
-      ) : null}
-
-      {!loading && usingFallback ? (
-        <div className="helper-text" style={{ width: 'min(1120px, calc(100% - 32px))', margin: '18px auto 0' }}>
-          This page is currently showing sample content for preview.
-        </div>
       ) : null}
     </div>
   );

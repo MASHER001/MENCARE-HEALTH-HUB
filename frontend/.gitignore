@@ -1,4 +1,14 @@
 node_modules/
-.env
 dist/
-build/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.venv/

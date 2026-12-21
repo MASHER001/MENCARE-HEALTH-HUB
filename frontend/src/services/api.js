@@ -1,5 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
-const USE_MOCK_AUTH = import.meta.env.VITE_USE_MOCK_AUTH === 'true';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 const buildHeaders = (token) => {
   const headers = { 'Content-Type': 'application/json' };
@@ -12,75 +11,90 @@ const buildHeaders = (token) => {
 };
 
 async function request(endpoint, { method = 'GET', body, token = null } = {}) {
+  let response;
+
   try {
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
+    response = await fetch(`${BASE_URL}${endpoint}`, {
       method,
       headers: buildHeaders(token),
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
     });
+  } catch {
+    throw new Error('The service is currently unavailable. Please try again later.');
+  }
 
-    if (!response.ok) {
-      let message = 'Request failed';
+  if (!response.ok) {
+    let message = `Request failed (${response.status})`;
 
-      try {
-        const payload = await response.json();
-        message = payload.detail || payload.message || message;
-      } catch {
-        message = response.statusText || message;
+    try {
+      const payload = await response.json();
+
+      if (typeof payload.detail === 'string') {
+        message = payload.detail;
+      } else if (Array.isArray(payload.detail)) {
+        message = payload.detail
+          .map((item) => item.msg || 'Invalid value')
+          .join('; ');
+      } else if (payload.message) {
+        message = payload.message;
       }
-
-      throw new Error(message);
+    } catch {
+      message = response.statusText || message;
     }
 
-    if (response.status === 204) {
-      return null;
-    }
-
-    return response.json().catch(() => ({}));
-  } catch (error) {
-    if (error instanceof TypeError || error?.name === 'TypeError') {
-      throw new Error('Login service is currently unavailable. Please try again later.');
-    }
-
+    const error = new Error(message);
+    error.status = response.status;
     throw error;
   }
+
+  if (response.status === 204) {
+    return null;
+  }
+
+  return response.json().catch(() => ({}));
 }
 
 export const getStoredToken = () => localStorage.getItem('mencare_token');
 
+// --- Admin auth -------------------------------------------------------------
+
 export const loginAdmin = async (credentials) => {
-  // TODO: replace this placeholder backend route with the real FastAPI admin auth endpoint
-  // when the backend contract is confirmed. This is intentionally left separate for frontend-only UI work.
-  if (USE_MOCK_AUTH) {
-    return {
-      token: 'mock-admin-token-for-ui-preview-only',
-      user: { email: credentials.email },
-      mock: true,
-      message: 'Mock auth is enabled for UI preview only. This is not production authentication.',
-    };
-  }
-
-  try {
-    return await request('/api/v1/admin/login', {
-      method: 'POST',
-      body: credentials,
-    });
-  } catch (error) {
-    if (error instanceof Error && error.message === 'Login service is currently unavailable. Please try again later.') {
-      throw error;
-    }
-
-    throw new Error('Login service is currently unavailable. Please try again later.');
-  }
+  return request('/api/v1/admin/login', {
+    method: 'POST',
+    body: credentials,
+  });
 };
 
+// --- Public content ---------------------------------------------------------
+
+export const getCategories = async () => {
+  return request('/api/v1/categories', { method: 'GET' });
+};
+
+export const getConditions = async () => {
+  return request('/api/v1/conditions', { method: 'GET' });
+};
+
+export const getSymptoms = async () => {
+  return request('/api/v1/symptoms', { method: 'GET' });
+};
+
+export const getFacilities = async () => {
+  return request('/api/v1/facilities', { method: 'GET' });
+};
+
+export const searchContentApi = async (query) => {
+  return request(`/api/v1/search?q=${encodeURIComponent(query)}`, { method: 'GET' });
+};
+
+// --- Health facts -----------------------------------------------------------
+
 export const getHealthFacts = async () => {
-  // Replace this endpoint when the FastAPI route is available.
-  return request('/api/v1/health-facts/', { method: 'GET' });
+  return request('/api/v1/health-facts', { method: 'GET' });
 };
 
 export const createHealthFact = async (payload) => {
-  return request('/api/v1/health-facts/', {
+  return request('/api/v1/health-facts', {
     method: 'POST',
     body: payload,
     token: getStoredToken(),
@@ -102,25 +116,70 @@ export const deleteHealthFact = async (id) => {
   });
 };
 
+// --- Myth vs fact -----------------------------------------------------------
+
+const fromMythFactApi = (item) => {
+  if (!item || typeof item !== 'object') {
+    return item;
+  }
+
+  return {
+    ...item,
+    sourceUrl: item.sourceUrl ?? item.source_url ?? '',
+    reviewDate: item.reviewDate ?? item.review_date ?? '',
+  };
+};
+
+const toMythFactPayload = (payload) => {
+  const {
+    sourceUrl,
+    reviewDate,
+    id,
+    created_at: createdAt,
+    updated_at: updatedAt,
+    source_url: legacySourceUrl,
+    review_date: legacyReviewDate,
+    ...rest
+  } = payload || {};
+
+  const body = { ...rest };
+
+  if (sourceUrl !== undefined) {
+    body.source_url = sourceUrl ? sourceUrl.trim() : null;
+  } else if (legacySourceUrl !== undefined) {
+    body.source_url = legacySourceUrl || null;
+  }
+
+  if (reviewDate) {
+    body.review_date = reviewDate;
+  } else if (legacyReviewDate) {
+    body.review_date = legacyReviewDate;
+  }
+
+  return body;
+};
+
 export const getMythFacts = async () => {
-  // Replace this endpoint when the FastAPI route is available.
-  return request('/api/v1/myth-facts/', { method: 'GET' });
+  const data = await request('/api/v1/myth-facts', { method: 'GET' });
+  return Array.isArray(data) ? data.map(fromMythFactApi) : data;
 };
 
 export const createMythFact = async (payload) => {
-  return request('/api/v1/myth-facts/', {
+  const data = await request('/api/v1/myth-facts', {
     method: 'POST',
-    body: payload,
+    body: toMythFactPayload(payload),
     token: getStoredToken(),
   });
+  return fromMythFactApi(data);
 };
 
 export const updateMythFact = async (id, payload) => {
-  return request(`/api/v1/myth-facts/${id}`, {
+  const data = await request(`/api/v1/myth-facts/${id}`, {
     method: 'PUT',
-    body: payload,
+    body: toMythFactPayload(payload),
     token: getStoredToken(),
   });
+  return fromMythFactApi(data);
 };
 
 export const deleteMythFact = async (id) => {

@@ -1,10 +1,27 @@
 import { useEffect, useState } from 'react';
-import { Navigate, NavLink, Outlet, Route, Routes, Link } from 'react-router-dom';
+import {
+  Link,
+  Navigate,
+  NavLink,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router-dom';
+import Home from './pages/Home';
+import HealthTopics from './pages/HealthTopics';
+import ConditionDetail from './pages/ConditionDetail';
+import Symptoms from './pages/Symptoms';
+import HealthcareServices from './pages/HealthcareServices';
+import SearchPage from './pages/SearchPage';
 import HealthFacts from './pages/HealthFacts';
 import MythFacts from './pages/MythFacts';
 import AdminLogin from './pages/AdminLogin';
 import AdminHealthFacts from './pages/AdminHealthFacts';
 import AdminMythFacts from './pages/AdminMythFacts';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import Terms from './pages/Terms';
+import Contact from './pages/Contact';
 import ProjectBot from './components/ProjectBot';
 
 function ProtectedRoute({ children }) {
@@ -15,6 +32,16 @@ function ProtectedRoute({ children }) {
   }
 
   return children;
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
 }
 
 function AdminLayout() {
@@ -64,6 +91,16 @@ function AdminLayout() {
   );
 }
 
+const mainNavLinks = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/health-topics', label: 'Health Topics' },
+  { to: '/symptoms', label: 'Symptoms' },
+  { to: '/services', label: 'Healthcare Services' },
+  { to: '/health-facts', label: 'Health Facts' },
+  { to: '/myth-facts', label: 'Myth vs Fact' },
+  { to: '/search', label: 'Search' },
+];
+
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('mencare-theme') || 'light');
 
@@ -77,15 +114,28 @@ function App() {
       <header className="topbar">
         <div className="container nav-wrap">
           <div className="brand-block">
-            <Link to="/health-facts" className="brand-link">
+            <Link to="/" className="brand-link">
               MenCare Health Hub
             </Link>
           </div>
 
           <nav className="nav-links" aria-label="Main navigation">
-            <Link to="/health-facts">Health Facts</Link>
-            <Link to="/myth-facts">Myth vs Fact</Link>
-            <Link to="/admin/login">Admin Login</Link>
+            {mainNavLinks.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                end={link.end}
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <NavLink
+              to="/admin/login"
+              className={({ isActive }) => (isActive ? 'active' : undefined)}
+            >
+              Admin Login
+            </NavLink>
             <button
               type="button"
               className="theme-toggle"
@@ -99,11 +149,21 @@ function App() {
         </div>
       </header>
 
+      <ScrollToTop />
+
       <main className="page-layout">
         <Routes>
-          <Route path="/" element={<Navigate to="/health-facts" replace />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/health-topics" element={<HealthTopics />} />
+          <Route path="/health-topics/:slug" element={<ConditionDetail />} />
+          <Route path="/symptoms" element={<Symptoms />} />
+          <Route path="/services" element={<HealthcareServices />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/health-facts" element={<HealthFacts />} />
           <Route path="/myth-facts" element={<MythFacts />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/admin/login" element={<AdminLogin />} />
 
           <Route path="/admin" element={<AdminLayout />}>
@@ -111,16 +171,34 @@ function App() {
             <Route path="health-facts" element={<AdminHealthFacts />} />
             <Route path="myth-facts" element={<AdminMythFacts />} />
           </Route>
+
+          <Route
+            path="*"
+            element={
+              <div className="empty-state">
+                <p className="empty-state-title">Page not found.</p>
+                <p>
+                  <Link to="/">Go to the homepage</Link>
+                </p>
+              </div>
+            }
+          />
         </Routes>
       </main>
 
       <footer className="site-footer">
         <div className="container footer-content">
           <div className="footer-links" aria-label="Footer links">
-            <span className="footer-link">Privacy Policy</span>
-            <span className="footer-link">Terms and Conditions</span>
+            <Link to="/privacy" className="footer-link">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="footer-link">
+              Terms and Conditions
+            </Link>
             <span className="footer-link">Copyright 2026</span>
-            <span className="footer-link">Contact Us</span>
+            <Link to="/contact" className="footer-link">
+              Contact Us
+            </Link>
           </div>
         </div>
       </footer>

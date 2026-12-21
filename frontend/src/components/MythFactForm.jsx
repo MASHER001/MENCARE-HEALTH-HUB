@@ -45,10 +45,12 @@ export default function MythFactForm({ categories, initialValues, onSubmit, onCa
     }
 
     onSubmit({
-      ...form,
       myth: form.myth.trim(),
       fact: form.fact.trim(),
       explanation: form.explanation.trim(),
+      category: form.category.trim(),
+      source: form.source.trim(),
+      sourceUrl: form.sourceUrl.trim(),
     });
   };
 

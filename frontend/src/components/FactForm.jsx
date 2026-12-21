@@ -1,19 +1,32 @@
 import { useEffect, useState } from 'react';
 
+const today = () => new Date().toISOString().slice(0, 10);
+
 const emptyState = {
   title: '',
   description: '',
   category: 'Prostate Health',
   source: '',
-  sourceUrl: '',
+  source_url: '',
+  review_date: today(),
 };
 
 export default function FactForm({ categories, initialValues, onSubmit, onCancel, isSubmitting, mode = 'create' }) {
-  const [form, setForm] = useState({ ...emptyState, ...initialValues });
+  const [form, setForm] = useState({
+    ...emptyState,
+    ...initialValues,
+    source_url: initialValues?.source_url || '',
+    review_date: initialValues?.review_date || emptyState.review_date,
+  });
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    setForm({ ...emptyState, ...initialValues });
+    setForm({
+      ...emptyState,
+      ...initialValues,
+      source_url: initialValues?.source_url || '',
+      review_date: initialValues?.review_date || emptyState.review_date,
+    });
   }, [initialValues]);
 
   const handleChange = (event) => {
@@ -29,7 +42,10 @@ export default function FactForm({ categories, initialValues, onSubmit, onCancel
     if (!form.description.trim()) nextErrors.description = 'Description is required.';
     if (!form.category.trim()) nextErrors.category = 'Category is required.';
     if (!form.source.trim()) nextErrors.source = 'Source is required.';
-    if (!form.sourceUrl.trim()) nextErrors.sourceUrl = 'Source URL is required.';
+    if (!form.review_date) nextErrors.review_date = 'Review date is required.';
+    if (form.source_url.trim() && !/^https?:\/\/.+/i.test(form.source_url.trim())) {
+      nextErrors.source_url = 'Enter a full URL starting with http:// or https://.';
+    }
 
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -42,7 +58,14 @@ export default function FactForm({ categories, initialValues, onSubmit, onCancel
       return;
     }
 
-    onSubmit({ ...form, title: form.title.trim(), description: form.description.trim() });
+    onSubmit({
+      title: form.title.trim(),
+      description: form.description.trim(),
+      category: form.category.trim(),
+      source: form.source.trim(),
+      source_url: form.source_url.trim() || null,
+      review_date: form.review_date,
+    });
   };
 
   return (
@@ -105,16 +128,29 @@ export default function FactForm({ categories, initialValues, onSubmit, onCancel
         </div>
 
         <div className="form-field">
-          <label htmlFor="fact-source-url">Source URL</label>
+          <label htmlFor="fact-source-url">Source URL (optional)</label>
           <input
             id="fact-source-url"
             className="form-control"
-            name="sourceUrl"
-            value={form.sourceUrl}
+            name="source_url"
+            value={form.source_url}
             onChange={handleChange}
           />
-          {errors.sourceUrl ? <span className="error-banner" style={{ marginTop: '4px', padding: '8px 10px' }}>{errors.sourceUrl}</span> : null}
+          {errors.source_url ? <span className="error-banner" style={{ marginTop: '4px', padding: '8px 10px' }}>{errors.source_url}</span> : null}
         </div>
+      </div>
+
+      <div className="form-field" style={{ maxWidth: '260px' }}>
+        <label htmlFor="fact-review-date">Reviewed on</label>
+        <input
+          id="fact-review-date"
+          className="form-control"
+          name="review_date"
+          type="date"
+          value={form.review_date}
+          onChange={handleChange}
+        />
+        {errors.review_date ? <span className="error-banner" style={{ marginTop: '4px', padding: '8px 10px' }}>{errors.review_date}</span> : null}
       </div>
 
       <div className="form-actions" style={{ marginTop: '20px' }}>

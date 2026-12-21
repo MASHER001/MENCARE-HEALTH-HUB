@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.routers import (
+from app.routes import (
     admin,
     categories,
     conditions,
@@ -16,9 +16,8 @@ from app.routers import (
 app = FastAPI(
     title=settings.PROJECT_NAME,
     description=(
-        "Educational men's health API: categories, conditions, symptoms, "
-        "healthcare facilities, health facts and myth-vs-fact content. "
-        "Public reads are open; all writes require an authenticated administrator."
+        "Educational men's health API. Public reads are open. "
+        "All writes require an authenticated administrator."
     ),
     version="1.0.0",
     docs_url="/docs",

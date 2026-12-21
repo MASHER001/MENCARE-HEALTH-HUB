@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import ConfirmationModal from '../components/ConfirmationModal';
 import FactForm from '../components/FactForm';
 import CategoryFilter from '../components/CategoryFilter';
 import SearchBar from '../components/SearchBar';
-import { categoryOptions, adminHealthFactsSeed } from '../data/mockData';
+import { categoryOptions } from '../data/mockData';
 import {
   createHealthFact,
   deleteHealthFact,
@@ -16,7 +16,8 @@ const emptyForm = {
   description: '',
   category: 'Prostate Health',
   source: '',
-  sourceUrl: '',
+  source_url: '',
+  review_date: new Date().toISOString().slice(0, 10),
 };
 
 export default function AdminHealthFacts() {
@@ -30,44 +31,42 @@ export default function AdminHealthFacts() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editedFact, setEditedFact] = useState(null);
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
-  const [usingFallback, setUsingFallback] = useState(false);
 
-  const loadFacts = async () => {
+  const loadFacts = useCallback(async () => {
     setLoading(true);
 
     try {
       const response = await getHealthFacts();
-      const data = Array.isArray(response)
-        ? response
-        : response?.items || response?.data || adminHealthFactsSeed;
-
-      setFacts(Array.isArray(data) && data.length > 0 ? data : adminHealthFactsSeed);
-      setUsingFallback(false);
+      const data = Array.isArray(response) ? response : response?.items || [];
+      setFacts(Array.isArray(data) ? data : []);
       setError('');
     } catch (requestError) {
-      setFacts(adminHealthFactsSeed);
-      setUsingFallback(true);
-      setError('Using sample content while the backend endpoint is unavailable.');
+      setFacts([]);
+      setError(requestError?.message || 'Unable to load health facts.');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadFacts();
-  }, []);
+  }, [loadFacts]);
 
   const filteredFacts = useMemo(() => {
     const keyword = searchTerm.trim().toLowerCase();
 
     return facts.filter((item) => {
-      const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+      const category = item.category || '';
+      const description = item.description || '';
+      const source = item.source || '';
+      const title = item.title || '';
+      const matchesCategory = activeCategory === 'All' || category === activeCategory;
       const matchesSearch =
         !keyword ||
-        item.title.toLowerCase().includes(keyword) ||
-        item.description.toLowerCase().includes(keyword) ||
-        item.category.toLowerCase().includes(keyword) ||
-        item.source.toLowerCase().includes(keyword);
+        title.toLowerCase().includes(keyword) ||
+        description.toLowerCase().includes(keyword) ||
+        category.toLowerCase().includes(keyword) ||
+        source.toLowerCase().includes(keyword);
 
       return matchesCategory && matchesSearch;
     });
@@ -91,7 +90,7 @@ export default function AdminHealthFacts() {
     try {
       if (editedFact?.id) {
         const updated = await updateHealthFact(editedFact.id, values);
-        const nextItem = updated && Object.keys(updated).length ? updated : { ...editedFact, ...values };
+        const nextItem = updated && updated.id ? updated : { ...editedFact, ...values };
 
         setFacts((current) =>
           current.map((item) => (item.id === editedFact.id ? { ...item, ...nextItem } : item)),
@@ -99,16 +98,18 @@ export default function AdminHealthFacts() {
         setSuccessMessage('Health fact updated successfully.');
       } else {
         const created = await createHealthFact(values);
-        const newItem = created && Object.keys(created).length ? created : { id: Date.now(), ...values };
+        if (!created || !created.id) {
+          throw new Error('The server did not return the new health fact.');
+        }
 
-        setFacts((current) => [newItem, ...current]);
+        setFacts((current) => [created, ...current]);
         setSuccessMessage('Health fact added successfully.');
       }
 
       setIsFormOpen(false);
       setEditedFact(null);
     } catch (requestError) {
-      setError(requestError.message || 'Unable to save the health fact.');
+      setError(requestError?.message || 'Unable to save the health fact.');
     } finally {
       setIsSubmitting(false);
     }
@@ -127,7 +128,7 @@ export default function AdminHealthFacts() {
       setFacts((current) => current.filter((item) => item.id !== pendingDeleteId));
       setSuccessMessage('Health fact deleted successfully.');
     } catch (requestError) {
-      setError(requestError.message || 'Unable to delete the health fact.');
+      setError(requestError?.message || 'Unable to delete the health fact.');
     } finally {
       setPendingDeleteId(null);
     }
@@ -147,7 +148,7 @@ export default function AdminHealthFacts() {
         </button>
       </div>
 
-      {error ? <div className="error-banner">{error}</div> : null}
+      {error ? <div className="error-banner" role="alert">{error}</div> : null}
       {successMessage ? <div className="success-banner">{successMessage}</div> : null}
 
       <div className="admin-panel page-card" style={{ marginTop: '20px' }}>
@@ -168,8 +169,21 @@ export default function AdminHealthFacts() {
           <div className="loading-box">Loading health facts...</div>
         ) : null}
 
-        {!loading && filteredFacts.length === 0 ? (
-          <div className="empty-state">No health facts found. Add a new fact to get started.</div>
+        {!loading && !error && filteredFacts.length === 0 ? (
+          <div className="empty-state">
+            {facts.length === 0
+              ? 'No health facts yet. Add a new fact to get started.'
+              : 'No health facts match your search.'}
+          </div>
+        ) : null}
+
+        {!loading && error && facts.length === 0 ? (
+          <div className="empty-state">
+            <p>The health facts could not be loaded.</p>
+            <button type="button" className="secondary-btn" onClick={loadFacts}>
+              Try again
+            </button>
+          </div>
         ) : null}
 
         {!loading && filteredFacts.length > 0 ? (
@@ -193,7 +207,10 @@ export default function AdminHealthFacts() {
                     <td>{fact.category}</td>
                     <td>
                       {fact.source}
-                      <div className="helper-text">{fact.sourceUrl}</div>
+                      <div className="helper-text">{fact.source_url}</div>
+                      {fact.review_date ? (
+                        <div className="helper-text">Reviewed: {fact.review_date}</div>
+                      ) : null}
                     </td>
                     <td>
                       <div className="inline-actions">
@@ -216,12 +233,6 @@ export default function AdminHealthFacts() {
           </div>
         ) : null}
       </div>
-
-      {usingFallback ? (
-        <div className="helper-text" style={{ width: '100%', marginTop: '14px' }}>
-          The admin page is using local mock records until the FastAPI fact routes are available.
-        </div>
-      ) : null}
 
       {isFormOpen ? (
         <div className="modal-backdrop">

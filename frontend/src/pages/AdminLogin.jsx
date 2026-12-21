@@ -55,18 +55,7 @@ export default function AdminLogin() {
         password: form.password,
       });
 
-      if (response?.mock) {
-        setLoginError('Preview mode is enabled. This mock login is for UI testing only and does not provide real authentication.');
-        return;
-      }
-
-      const token =
-        response.token ||
-        response.access_token ||
-        response.data?.token ||
-        response.data?.access_token ||
-        response.session?.access_token ||
-        response.accessToken;
+      const token = response?.access_token || response?.token;
 
       if (!token) {
         throw new Error('No authentication token was returned by the server.');
