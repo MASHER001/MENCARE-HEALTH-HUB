@@ -103,6 +103,7 @@ const mainNavLinks = [
 
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('mencare-theme') || 'light');
+  const { pathname } = useLocation();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -136,22 +137,23 @@ function App() {
             >
               Admin Login
             </NavLink>
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            >
-              {theme === 'light' ? '🌙' : '☀️'}
-            </button>
           </nav>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((current) => (current === 'light' ? 'dark' : 'light'))}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          >
+            {theme === 'light' ? '🌙' : '☀️'}
+          </button>
         </div>
       </header>
 
       <ScrollToTop />
 
-      <main className="page-layout">
+      <main className={`page-layout${pathname === '/' ? ' page-layout-home' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/health-topics" element={<HealthTopics />} />

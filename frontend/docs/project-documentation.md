@@ -149,9 +149,11 @@ npm run build
 
 ## Deployment notes
 
+- See `docs/deployment.md` for the full Netlify frontend and Render backend setup.
 - Build the frontend with `npm run build`. The output is in `dist/`.
 - Set `VITE_API_BASE_URL` to the public backend URL.
 - Set `CORS_ORIGINS` on the backend to the frontend URL.
+- `netlify.toml` sets the build, publish folder, Node version, and SPA redirect.
 - A backend `Dockerfile` exists in `backend/`.
 
 ## Cleanup notes
